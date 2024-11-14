@@ -6,7 +6,15 @@ from spotipy import Spotify
 from spotipy.oauth2 import SpotifyOAuth
 from spotipy.cache_handler import FlaskSessionCacheHandler
 
-song_id = "https://open.spotify.com/track/1ZozJfi8u9cO2Ob8KwiwNT?si=9763dbdd1b6f4997"
+
+song_id = "https://open.spotify.com/track/452KBpASS5lZLeJWX9Ixub?si=e5b4a3b4909f4e03"
+playlist_name = "Practice Playlist"
+
+
+playlists = []
+playlist_ids = []
+playlist_id = None
+
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.urandom(64)
@@ -31,26 +39,39 @@ sp_oauth = SpotifyOAuth(
 
 sp = Spotify(auth_manager=sp_oauth)
 
+
 @app.route('/')
 def home():
     if not sp_oauth.validate_token(cache_handler.get_cached_token()):
         auth_url = sp_oauth.get_authorize_url()
         return redirect(auth_url)
-    return redirect(url_for('add_song'))
+    return redirect(url_for('get_playlist'))
 
 @app.route('/callback')
 def callback():
     token_info = sp_oauth.get_access_token(request.args['code'])
-    return redirect(url_for('add_song'))
+    return redirect(url_for('get_playlist'))
 
-@app.route('/add_song')
-def add_song():
-    global song_id
+@app.route('/get_playlist')
+def get_playlist():
+    global playlists, playlist_ids, playlist_id
     if not sp_oauth.validate_token(cache_handler.get_cached_token()):
         auth_url = sp_oauth.get_authorize_url()
         return redirect(auth_url)
     
-    sp.playlist_add_items("6mpaq2x9nqCFacGX5F4Gxl", [f"spotify:track:{song_id}"])
+    playlists = sp.current_user_playlists()
+    playlist_names = [playlist['name'] for playlist in playlists['items']]
+    playlist_ids = [playlist['id'] for playlist in playlists['items']]
+    playlist_id = playlist_ids[playlist_names.index(playlist_name)]
+    
+    return redirect(url_for('add_song'))
+
+
+@app.route('/add_song')
+def add_song():
+    global song_id
+    
+    sp.playlist_add_items(playlist_id, [f"spotify:track:{song_id}"])
     return "Song added to playlist"
 
 # @app.route('/get_playlists')
@@ -68,7 +89,7 @@ def logout():
     session.clear()
     return redirect(url_for('home'))
 
-def main():
+def song_id_getter():
     global song_id
     if not song_id:
         print("Please provide a song id")
@@ -78,8 +99,10 @@ def main():
     song_id = song_id.split("?")
     song_id = song_id[0]
 
+
+def main():
+    song_id_getter()
     app.run(debug=True, port=8888)
 
 if __name__ == '__main__':
     main()
-    
