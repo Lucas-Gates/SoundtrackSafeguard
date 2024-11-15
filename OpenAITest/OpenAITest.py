@@ -1,20 +1,34 @@
-import openai
+from openai import OpenAI
 
-# Set up your OpenAI API key
-openai.api_key = 'REDACTED_OPENAI_KEY'
+OPENAI_API_KEY = "REDACTED"
+client = OpenAI(api_key=OPENAI_API_KEY)
 
-def get_chatgpt_response(prompt):
-    response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo",
+def main():
+    inputted_song = input("Please enter the song you would like to check: ")
+    inputted_artist = input("Please enter the artist of the song (you can this leave blank): ")
+    user_input = f"'{inputted_song}' by {inputted_artist}"
+    response = client.chat.completions.create(
+        model="gpt-4o",
         messages=[
-            {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user", "content": prompt}
+            {
+                "role": "system",
+                "content": "You determine if songs are explicit. Response Yes/No\n"
+            },
+            {
+                "role": "user",
+                "content": user_input
+            }
         ],
-        max_tokens=150
+        temperature=0,
+        max_tokens=100,
+        top_p=1,
+        frequency_penalty=0,
+        presence_penalty=0,
+        response_format={
+            "type": "text"
+        }
     )
-    return response.choices[0].message['content'].strip()
+    print(response.choices[0].message.content)
 
 if __name__ == "__main__":
-    user_prompt = input("Enter your prompt for ChatGPT: ")
-    response = get_chatgpt_response(user_prompt)
-    print("ChatGPT response:", response)
+    main()
