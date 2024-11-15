@@ -97,7 +97,7 @@ class SpotifyApp:
 
 if __name__ == '__main__':
     artist = "King Von"
-    track = "Took her to the O"
+    track = "Took her to te O"
     playlist_name = "Practice Playlist"
 
     user_song = Song(track, artist, playlist_name)
