@@ -4,9 +4,9 @@ OPENAI_API_KEY = "REDACTED"
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 def get_user_input():
-    inputted_song = input("Please enter the song you would like to check: ")
-    inputted_artist = input("Please enter the artist of the song: ")
-    return f"'{inputted_song}' by {inputted_artist}"
+    track = input("Please enter the song you would like to check: ")
+    artist = input("Please enter the artist of the song: ")
+    return f"'{track}' by {artist}"
 
 def check_song_explicitness(user_input):
     response = client.chat.completions.create(
