@@ -6,11 +6,13 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 def get_user_input():
     track = input("Please enter the song you would like to check: ")
     artist = input("Please enter the artist of the song: ")
+    if artist == "":
+        artist = "most popular"
     return f"'{track}' by {artist}"
 
-def check_song_explicitness(user_input):
+def check_song_explicitness(user_input) -> bool:
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[
             {
                 "role": "system",
@@ -30,12 +32,12 @@ def check_song_explicitness(user_input):
             "type": "text"
         }
     )
-    return response.choices[0].message.content
+    return response.choices[0].message.content == "Yes"
 
 def main():
     user_input = get_user_input()
-    result = check_song_explicitness(user_input)
-    print(result)
+    is_explicit = check_song_explicitness(user_input)
+    print(is_explicit)
 
 if __name__ == "__main__":
     main()
