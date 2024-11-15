@@ -3,21 +3,21 @@ from openai import OpenAI
 OPENAI_API_KEY = "REDACTED"
 client = OpenAI(api_key=OPENAI_API_KEY)
 
-track = None
-artist = None
+def get_user_input():
+    track = input("Song name: ")
+    artist = input("Artist: ")
+    if artist == "":
+        artist = "most popular"
+    return f"'{track}' by {artist}"
 
-def main():
-    global track, artist
-    track = input("Please enter the song you would like to check: ")
-    aritst = input("Please enter the artist of the song (you can this leave blank): ")
-    user_input = f"'{track}' by {aritst}"
+def check_song_explicitness(user_input) -> bool:
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[
             {
                 "role": "system",
-                "content": "You determine if songs are explicit. Response Yes/No\n"
-            },
+                "content": "Determine if songs are explicit in meaning/words. if no artist choose most popular. respond Yes/No\n"
+            }, 
             {
                 "role": "user",
                 "content": user_input
@@ -32,7 +32,4 @@ def main():
             "type": "text"
         }
     )
-    print(response.choices[0].message.content)
-
-if __name__ == "__main__":
-    main()
+    return response.choices[0].message.content == "Yes"
