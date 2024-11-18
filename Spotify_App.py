@@ -8,7 +8,10 @@ class Song:
     def __init__(self, track, artist, playlist_name="Practice Playlist"):
         self.track = track
         self.artist = artist
-        self.playlist_name = playlist_name
+        if playlist_name == "":
+            self.playlist_name = "Practice Playlist"
+        else:
+            self.playlist_name = playlist_name
 
     def get_song_id(self, sp):
         results = sp.search(q=f"{self.track} {self.artist}", limit=1, type='track')
@@ -93,7 +96,7 @@ class SpotifyApp:
         return redirect(url_for('home'))
 
     def run(self):
-        self.app.run(debug=True, port=8888)
+        self.app.run(debug=False, port=8888)
 
 if __name__ == '__main__':
     artist = "King Von"
@@ -103,3 +106,4 @@ if __name__ == '__main__':
     user_song = Song(track, artist, playlist_name)
     app = SpotifyApp(user_song)
     app.run()
+    print("A")

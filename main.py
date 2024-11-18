@@ -10,9 +10,9 @@ def main():
         song = Song(user_input[0], user_input[1], playlist_name)
         app = SpotifyApp(song)
         app.run()
+        print("Song added to playlist.")
     else:
         print("Song is explicit. Cannot add to playlist.")
-        os._exit(1)
 
 if __name__ == "__main__":
     main()  
