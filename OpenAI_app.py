@@ -8,7 +8,7 @@ def get_user_input():
     artist = input("Artist: ")
     if artist == "":
         artist = "most popular"
-    return f"'{track}' by {artist}"
+    return [track, artist]
 
 def check_song_explicitness(user_input) -> bool:
     response = client.chat.completions.create(
@@ -20,7 +20,7 @@ def check_song_explicitness(user_input) -> bool:
             }, 
             {
                 "role": "user",
-                "content": user_input
+                "content": user_input[0] + " by " + user_input[1]
             }
         ],
         temperature=0,
