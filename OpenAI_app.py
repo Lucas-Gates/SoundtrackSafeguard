@@ -30,6 +30,7 @@ def check_song_explicitness(user_input) -> bool:
         presence_penalty=0,
         response_format={
             "type": "text"
-        }
+        },
+        store=True
     )
     return response.choices[0].message.content == "Yes"
