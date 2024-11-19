@@ -1,6 +1,5 @@
 import tkinter as tk
-from src.SongInputUI import SongInputUI
-
+from SongInputUI import SongInputUI
 
 def main():
     root = tk.Tk()
