@@ -16,7 +16,7 @@ def check_song_explicitness(user_input) -> bool:
         messages=[
             {
                 "role": "system",
-                "content": "Determine if songs are explicit in meaning/words. if no artist choose most popular. respond Yes/No\n"
+                "content": "Determine if songs are explicit in meaning/words/innuendos/etc or is controversial. if no artist choose most popular. respond Yes/No\n"
             }, 
             {
                 "role": "user",
@@ -30,6 +30,7 @@ def check_song_explicitness(user_input) -> bool:
         presence_penalty=0,
         response_format={
             "type": "text"
-        }
+        },
+        store=True
     )
     return response.choices[0].message.content == "Yes"
