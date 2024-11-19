@@ -1,5 +1,5 @@
 from OpenAI_app import check_song_explicitness
-from src.Spotify_App import Song, SpotifyApp
+from Spotify_App import Song, SpotifyApp
 import tkinter as tk
 
 class SongInputUI:
@@ -39,9 +39,9 @@ class SongInputUI:
         user_input = (artist, song)
         is_explicit = check_song_explicitness(user_input)
         if not is_explicit:
+            
             song = Song(artist, song, playlist_name)
             app = SpotifyApp(song)
             app.run()
-            print(text="Song added to playlist.")
         else:
-            print(text="Song is explicit. Cannot add to playlist.")
+            print("Song is explicit. Cannot add to playlist.")
