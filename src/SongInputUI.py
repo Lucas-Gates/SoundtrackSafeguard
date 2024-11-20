@@ -41,6 +41,9 @@ class SongInputUI:
         submit_button = tk.Button(main_frame, text="Submit", command=self.submit, font=("Arial", 12), bg="#4CAF50", fg="white")
         submit_button.grid(row=4, column=0, columnspan=2, pady=20)
 
+        reset_button = tk.Button(main_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
+        reset_button.grid(row=4, column=1, columnspan=2, pady=20)
+
     def submit(self):
         artist = self.entry_artist.get()
         song = self.entry_song.get()
@@ -60,6 +63,13 @@ class SongInputUI:
 
     def open_auth_link(self):
         webbrowser.open("http://127.0.0.1:8888/")
+    
+    def reset(self):
+        self.entry_artist.delete(0, tk.END)
+        self.entry_song.delete(0, tk.END)
+        self.entry_playlist.delete(0, tk.END)
+        self.result_label.config(text="")
+        self.auth_label.config(text="")
 
 if __name__ == "__main__":
     root = tk.Tk()
