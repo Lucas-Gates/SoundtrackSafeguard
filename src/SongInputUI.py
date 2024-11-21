@@ -1,4 +1,4 @@
-from OpenAI_app import check_song_explicitness
+from OpenAI_app import OpenAI_app
 from Spotify_App import SpotifyApp
 from Song import Song
 import tkinter as tk
@@ -49,9 +49,9 @@ class SongInputUI:
     def submit(self):
         artist = self.entry_artist.get()
         song = self.entry_song.get()
+        query = OpenAI_app(song, artist)
         playlist_name = self.entry_playlist.get()
-        user_input = (artist, song)
-        is_explicit = check_song_explicitness(user_input)
+        is_explicit = query.check_song_explicitness()
         if not is_explicit:
             self.result_label.config(text="Song can be added to playlist.", fg="green")
             self.auth_label.config(text="Click here to authenticate", fg="blue", cursor="hand2")

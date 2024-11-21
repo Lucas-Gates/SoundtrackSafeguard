@@ -1,3 +1,5 @@
+import re
+import lyricsgenius
 
 class Song:
     def __init__(self, track, artist, playlist_name="Practice Playlist"):
@@ -14,8 +16,21 @@ class Song:
         return song_id
     
     def get_first_lyrics(self): # We are using lyricsgenius to get the lyrics of the song
-        lyrics = None
-        return lyrics
+        genius = lyricsgenius.Genius("zUX5HwmkBekFOtSyhp7yvp2qU6Tv30Ldg7Mah7pxI6oBjvfvfdM6bHwxMZV3hSR_x6ZCCnn4v6PiKb75R8NqVQ")
+       
+        song = genius.search_song(self.track, self.artist)
+        if song:
+            lyrics = song.lyrics
+            # Remove unwanted metadata and translations
+            lyrics = re.sub(r'\[.*?\]', '', lyrics)
+            lyrics = re.sub(r'\d+ ContributorsTranslations.*', '', lyrics)
+            first_lyrics = "\n".join(lyrics.split("\n")[:10])
+            # print(first_lyrics)
+            return first_lyrics
+        else:
+            first_lyrics = "Sorry, we couldn't find the lyrics for this song."
+            # print(first_lyrics)
+            return first_lyrics
 
     def get_track(self):
         return self.track
@@ -25,3 +40,10 @@ class Song:
 
     def __str__(self):
         return f"{self.track} by {self.artist}"
+    
+# def main():
+#     song = Song("Took her to the o", "Adele")
+#     print(song.get_first_lyrics())
+
+# if __name__ == "__main__":
+#     main()
