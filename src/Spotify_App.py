@@ -18,9 +18,9 @@ class Song:
         song_id = results['tracks']['items'][0]['id']
         return song_id
     
-    def get_first_lyrics(self, sp):
-        lyrics = sp.audio_analysis(self.get_song_id(sp))
-        return lyrics['sections'][0]['text']
+    def get_first_lyrics(self): # We are using lyricsgenius to get the lyrics of the song
+        lyrics = None
+        return lyrics
 
     def get_track(self):
         return self.track
@@ -59,10 +59,9 @@ class SpotifyApp:
         self.authenticated = False
 
 
-        self.app.add_url_rule('/', 'authenticate', self.authenticate)
         self.app.add_url_rule('/', 'home', self.home)
+        self.app.add_url_rule('/authenticate', 'authenticate', self.authenticate)
         self.app.add_url_rule('/callback', 'callback', self.callback)
-        self.app.add_url_rule('/get_first_lyrics', 'get_first_lyrics', self.song.get_first_lyrics)
         self.app.add_url_rule('/get_playlist', 'get_playlist', self.get_playlist)
         self.app.add_url_rule('/add_song', 'add_song', self.add_song)
         self.app.add_url_rule('/logout', 'logout', self.logout)
@@ -74,10 +73,9 @@ class SpotifyApp:
             return redirect(auth_url)
         self.sp = Spotify(auth_manager=self.sp_oauth)
         self.authenticated = True
-        redirect(url_for("logout"))
+        return redirect(url_for("home"))
 
     def home(self):
-       
         if not self.authenticated:
             return redirect(url_for('authenticate'))
         
@@ -90,11 +88,10 @@ class SpotifyApp:
         self.sp = Spotify(auth_manager=self.sp_oauth)
         return redirect(url_for('get_playlist'))
     
-    def get_first_lyrics(self):
-        if not self.authenticated:
-            return redirect(url_for('authenticate'))
-        return self.song.get_first_lyrics(self.sp)
-        
+    # def get_first_lyrics(self):
+    #     if not self.authenticated:
+    #         return redirect(url_for('authenticate'))
+    #     return self.song.get_first_lyrics(self.sp)
 
     def get_playlist(self):
         if not self.authenticated:
