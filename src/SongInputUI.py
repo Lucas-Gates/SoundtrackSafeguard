@@ -1,8 +1,10 @@
 from OpenAI_app import check_song_explicitness
-from Spotify_App import Song, SpotifyApp
+from Spotify_App import SpotifyApp
+from Song import Song
 import tkinter as tk
 import threading
 import webbrowser
+
 
 class SongInputUI:
     def __init__(self, root):
