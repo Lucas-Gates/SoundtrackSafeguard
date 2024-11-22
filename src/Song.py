@@ -21,7 +21,7 @@ class Song:
         soup = bs4.BeautifulSoup(self.lyrics.text, 'html.parser')
         lyrics_div = soup.find('div', class_=None, id=None)
         if lyrics_div:
-            lyrics = lyrics_div.get_text(separator="\n").strip()
+            lyrics = "\n".join(lyrics_div.get_text(separator="\n").strip().split("\n")[:20])
             return lyrics
         else:
             return "Lyrics not found"
@@ -34,3 +34,10 @@ class Song:
 
     def __str__(self):
         return f"{self.track} by {self.artist}"
+    
+# def main():
+#     song = Song("Dance Monkey", "Tones and I")
+#     print(song.get_first_lyrics())
+
+# if __name__ == "__main__":
+#     main()
