@@ -3,6 +3,7 @@ import lyricsgenius
 
 class Song:
     def __init__(self, track, artist, playlist_name="Practice Playlist"):
+        self.LG_KEY = "zUX5HwmkBekFOtSyhp7yvp2qU6Tv30Ldg7Mah7pxI6oBjvfvfdM6bHwxMZV3hSR_x6ZCCnn4v6PiKb75R8NqVQ"
         self.track = track
         self.artist = artist
         if playlist_name == "":
@@ -16,9 +17,9 @@ class Song:
         return song_id
     
     def get_first_lyrics(self): # We are using lyricsgenius to get the lyrics of the song
-        genius = lyricsgenius.Genius("zUX5HwmkBekFOtSyhp7yvp2qU6Tv30Ldg7Mah7pxI6oBjvfvfdM6bHwxMZV3hSR_x6ZCCnn4v6PiKb75R8NqVQ")
+        LG = lyricsgenius.Genius(self.LG_KEY)
        
-        song = genius.search_song(self.track, self.artist)
+        song = LG.search_song(self.track, self.artist)
         if song:
             lyrics = song.lyrics
             # Remove unwanted metadata and translations
@@ -41,9 +42,9 @@ class Song:
     def __str__(self):
         return f"{self.track} by {self.artist}"
     
-# def main():
-#     song = Song("Took her to the o", "Adele")
-#     print(song.get_first_lyrics())
+def main():
+    song = Song("Not like us", "kendrick lamar")
+    print(song.get_first_lyrics())
 
-# if __name__ == "__main__":
-#     main()
+if __name__ == "__main__":
+    main()
