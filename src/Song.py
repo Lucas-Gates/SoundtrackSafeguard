@@ -1,3 +1,6 @@
+import requests 
+import bs4
+
 class Song:
     def __init__(self, track, artist, playlist_name="Practice Playlist"):
         self.track = track
@@ -13,7 +16,15 @@ class Song:
         return song_id
     
     def get_first_lyrics(self):
-        pass
+        self.url = 'https://www.azlyrics.com/lyrics/' + self.artist.lower().replace(" ", "") + '/' + self.track.lower().replace(" ", "") + '.html'
+        self.lyrics = requests.get(self.url)
+        soup = bs4.BeautifulSoup(self.lyrics.text, 'html.parser')
+        lyrics_div = soup.find('div', class_=None, id=None)
+        if lyrics_div:
+            lyrics = lyrics_div.get_text(separator="\n").strip()
+            return lyrics
+        else:
+            return "Lyrics not found"
 
     def get_track(self):
         return self.track
