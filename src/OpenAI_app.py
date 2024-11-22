@@ -19,7 +19,7 @@ class OpenAI_app:
                 }, 
                 {
                     "role": "user",
-                    "content": f"{self.track} by {self.artist}. Lyrics: {self.song.get_first_lyrics()}"
+                    "content": f"{self.track} by {self.artist}."
                 }
             ],
             temperature=0,
