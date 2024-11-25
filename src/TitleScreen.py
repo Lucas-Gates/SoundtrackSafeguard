@@ -1,4 +1,5 @@
 import tkinter as tk
+from SongInputUI import SongInputUI
 
 class TitleScreen:
     def __init__(self, root):
@@ -25,7 +26,10 @@ class TitleScreen:
         main_frame.grid_columnconfigure(1, weight=1)
 
     def start(self):
-        pass
+        self.root.destroy()
+        root = tk.Tk()
+        app = SongInputUI(root)
+        root.mainloop()
 
     def settings(self):
         pass

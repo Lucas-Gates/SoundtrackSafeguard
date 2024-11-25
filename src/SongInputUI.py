@@ -82,7 +82,6 @@ class SongInputUI:
     def reset(self):
         self.entry_artist.delete(0, tk.END)
         self.entry_song.delete(0, tk.END)
-        self.entry_playlist.delete(0, tk.END)
         self.result_label.config(text="")
         self.auth_label.config(text="")
 
