@@ -39,6 +39,12 @@ class Song:
     def __str__(self):
         return f"{self.track} by {self.artist}"
     
+    def set_track(self, track):
+        self.track = track
+
+    def set_artist(self, artist):
+        self.artist = artist
+    
 def main():
     song = Song("Dance Monkey", "Tones and I")
     print(song.get_first_lyrics())

@@ -1,13 +1,16 @@
+import json
 from OpenAI_app import OpenAI_app
 from Spotify_App import SpotifyApp
 from Song import Song
 import tkinter as tk
 import threading
 import webbrowser
+import os
 
 
 class SongInputUI:
     def __init__(self, root):
+        self.current_dir = os.path.join(os.getcwd(), "src/playlist.json")
         self.root = root
         self.root.title("Add Song to Playlist")
         self.root.geometry("600x400") 
@@ -46,11 +49,21 @@ class SongInputUI:
         reset_button = tk.Button(main_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
         reset_button.grid(row=4, column=1, columnspan=2, pady=20)
 
+        save_button = tk.Button(main_frame, text="Save Playlist", command=self.save_playlist, font=("Arial", 12), bg="#2196F3", fg="white")
+        save_button.grid(row=7, column=0, columnspan=2, pady=20)
+
+        try:
+            with open(self.current_dir, "r") as json_file:
+                data = json.load(json_file)
+                self.entry_playlist.insert(0, data.get("playlist_name", ""))
+        except FileNotFoundError:
+            pass
+
     def submit(self):
         artist = self.entry_artist.get()
         song = self.entry_song.get()
-        query = OpenAI_app(song, artist)
         playlist_name = self.entry_playlist.get()
+        query = OpenAI_app(song, artist)
         is_explicit = query.check_song_explicitness()
         if not is_explicit:
             self.result_label.config(text="Song can be added to playlist.", fg="green")
@@ -72,6 +85,15 @@ class SongInputUI:
         self.entry_playlist.delete(0, tk.END)
         self.result_label.config(text="")
         self.auth_label.config(text="")
+
+    def save_playlist(self):
+        playlist_name = self.entry_playlist.get()
+        playlist_data = {
+            "playlist_name": playlist_name
+        }
+        with open(self.current_dir, "w") as json_file:
+            json.dump(playlist_data, json_file, indent=4)
+        self.result_label.config(text="Playlist saved to JSON file.", fg="blue")
 
 if __name__ == "__main__":
     root = tk.Tk()

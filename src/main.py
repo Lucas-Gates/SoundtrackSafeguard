@@ -1,9 +1,9 @@
 import tkinter as tk
-from SongInputUI import SongInputUI
+from TitleScreen import TitleScreen
 
 def main():
     root = tk.Tk()
-    app = SongInputUI(root)
+    app = TitleScreen(root)
     root.mainloop()
 
 if __name__ == "__main__":
