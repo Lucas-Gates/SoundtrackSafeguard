@@ -2,20 +2,35 @@ from openai import OpenAI
 from Song import Song
 
 class OpenAI_app:
-    def __init__(self, track="", artist=""):
+    def __init__(self, track="", artist="", setting=""):
         self.OPENAI_API_KEY = "REDACTED"
         self.client = OpenAI(api_key=self.OPENAI_API_KEY)
         self.track = track
         self.artist = artist
         self.song = Song(self.track, self.artist)   
+        self.setting = setting
+        self.content = None
+        match(self.setting):
+            case "elementary":
+                self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for an elementary environment. if no artist choose most popular. respond Yes/No."
+            case "middle":
+                self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a middle school environment. if no artist choose most popular. respond Yes/No."
+            case "high":
+                self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
+            case "none":
+                self.content = None
+            case _:
+                self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
 
     def check_song_explicitness(self) -> bool:
+        if not self.content:
+            return False
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
                 {
                     "role": "system",
-                    "content": "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial. if no artist choose most popular. respond Yes/No.\n"
+                    "content": self.content
                 }, 
                 {
                     "role": "user",
@@ -32,11 +47,11 @@ class OpenAI_app:
             },
             store=True
         )
-        return response.choices[0].message.content == "Yes"
+        return response.choices[0].message.content.strip().lower() == "yes"
     
 
 def main():
-    openai_app = OpenAI_app("Juno", "Sabrina Carpenter")
+    openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
     print(openai_app.check_song_explicitness())
         
 if __name__ == "__main__":
