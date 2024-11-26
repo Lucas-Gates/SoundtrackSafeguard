@@ -1,5 +1,8 @@
 from openai import OpenAI
 from Song import Song
+import json
+import os
+
 
 class OpenAI_app:
     def __init__(self, track="", artist="", setting=""):
@@ -8,16 +11,18 @@ class OpenAI_app:
         self.track = track
         self.artist = artist
         self.song = Song(self.track, self.artist)   
-        self.setting = setting
+        with open(r"C:\Users\dcampbell214\Documents\GitHub\pf24-team-4.2\src\settings.json", "r") as file:
+            self.setting = json.load(file)["school_setting"]
+            print (self.setting)
         self.content = None
         match(self.setting):
-            case "elementary":
+            case "Elementary School":
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for an elementary environment. if no artist choose most popular. respond Yes/No."
-            case "middle":
+            case "Middle School":
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a middle school environment. if no artist choose most popular. respond Yes/No."
-            case "high":
+            case "High School":
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
-            case "none":
+            case "None":
                 self.content = None
             case _:
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
@@ -50,9 +55,9 @@ class OpenAI_app:
         return response.choices[0].message.content.strip().lower() == "yes"
     
 
-def main():
-    openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
-    print(openai_app.check_song_explicitness())
+# def main():
+#     openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
+#     print(openai_app.check_song_explicitness())
         
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
