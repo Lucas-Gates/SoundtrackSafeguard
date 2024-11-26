@@ -1,5 +1,6 @@
 import tkinter as tk
 from SongInputUI import SongInputUI
+from Settings import Settings
 
 class TitleScreen:
     def __init__(self, root):
@@ -32,7 +33,10 @@ class TitleScreen:
         root.mainloop()
 
     def settings(self):
-        pass
+        self.root.destroy()
+        root = tk.Tk()
+        app = Settings(root)
+        root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()

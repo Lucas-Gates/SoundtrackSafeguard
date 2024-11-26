@@ -1,47 +1,77 @@
 import tkinter as tk
+import json
+import os
 
 class Settings:
     def __init__(self, root):
+        self.current_dir = os.path.join(os.getcwd(), "src/settings.json")
         self.root = root
         self.root.title("Settings")
         self.root.geometry("600x400")
         self.root.configure(bg="#f0f0f0")
+        school_setting = "High School"
 
         self.main_frame = tk.Frame(root, bg="#f0f0f0")
-        self.main_frame.pack(padx=20, pady=20, fill="both", expand=True)
+        self.main_frame.pack(padx=20, pady=10, fill="both", expand=True)
 
         self.title_label = tk.Label(self.main_frame, text="Settings", font=("Arial", 24, "bold"), bg="#f0f0f0")
-        self.title_label.pack(pady=20)
+        self.title_label.pack(pady=10)
 
-        self.high_school_button = tk.Button(self.main_frame, text="High School", font=("Arial", 16), bg="green", command=self.high_school_settings)
+        self.high_school_button = tk.Button(self.main_frame, text="High School", font=("Arial", 16), bg="green", command=self.high_school)
         self.high_school_button.pack(pady=10)
 
-        self.middle_school_button = tk.Button(self.main_frame, text="Middle School", font=("Arial", 16), command=self.middle_school_settings)
+        self.middle_school_button = tk.Button(self.main_frame, text="Middle School", font=("Arial", 16), command=self.middle_school)
         self.middle_school_button.pack(pady=10)
 
-        self.elementary_school_button = tk.Button(self.main_frame, text="Elementary School", font=("Arial", 16), command=self.elementary_school_settings)
+        self.elementary_school_button = tk.Button(self.main_frame, text="Elementary School", font=("Arial", 16), command=self.elementary_school)
         self.elementary_school_button.pack(pady=10)
 
-        self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none_settings)
+        self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
         self.none_button.pack(pady=10)
 
         self.back_button = tk.Button(self.main_frame, text="Back to Title", font=("Arial", 16), command=self.back_to_title)
         self.back_button.pack(pady=10)
 
-    def high_school_settings(self):
-        print("High School settings clicked")
+    def reset_button_colors(self):
+        self.high_school_button.configure(bg="SystemButtonFace")
+        self.middle_school_button.configure(bg="SystemButtonFace")
+        self.elementary_school_button.configure(bg="SystemButtonFace")
+        self.none_button.configure(bg="SystemButtonFace")
 
-    def middle_school_settings(self):
-        print("Middle School settings clicked")
+    def high_school(self):
+        self.reset_button_colors()
+        self.high_school_button.configure(bg="green")
+        self.school_setting = "High School"
 
-    def elementary_school_settings(self):
-        print("Elementary School settings clicked")
+    def middle_school(self):
+        self.reset_button_colors()
+        self.middle_school_button.configure(bg="green")
+        self.school_setting = "Middle School"
 
-    def none_settings(self):
-        print("None settings clicked")
+    def elementary_school(self):
+        self.reset_button_colors()
+        self.elementary_school_button.configure(bg="green")
+        self.school_setting = "Elementary School"
+
+    def none(self):
+        self.reset_button_colors()
+        self.none_button.configure(bg="green")
+        self.school_setting = "None"
 
     def back_to_title(self):
-        print("Back to Title clicked")
+        self.save_settings()
+        self.root.destroy()
+        from TitleScreen import TitleScreen
+        root = tk.Tk()
+        app = TitleScreen(root)
+        root.mainloop()
+    
+    def save_settings(self):
+        settings = {
+            "school_setting": self.school_setting
+        }
+        with open(self.current_dir, 'w') as f:
+            json.dump(settings, f, indent=4)
 
 if __name__ == "__main__":
     root = tk.Tk()
