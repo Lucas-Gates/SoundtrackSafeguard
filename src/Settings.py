@@ -9,7 +9,7 @@ class Settings:
         self.root.title("Settings")
         self.root.geometry("600x400")
         self.root.configure(bg="#f0f0f0")
-        school_setting = "High School"
+        self.school_setting = "High School"
 
         self.main_frame = tk.Frame(root, bg="#f0f0f0")
         self.main_frame.pack(padx=20, pady=10, fill="both", expand=True)
@@ -29,8 +29,23 @@ class Settings:
         self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
         self.none_button.pack(pady=10)
 
-        self.back_button = tk.Button(self.main_frame, text="Back to Title", font=("Arial", 16), command=self.back_to_title)
+        self.back_button = tk.Button(self.main_frame, text="Back to Title", font=("Arial", 16), command=self.save_settings)
         self.back_button.pack(pady=10)
+
+        try:
+            with open(self.current_dir, "r") as json_file:
+                data = json.load(json_file)
+                self.school_setting = data.get("school_setting", "")
+                if self.school_setting == "High School":
+                    self.high_school()
+                elif self.school_setting == "Middle School":
+                    self.middle_school()
+                elif self.school_setting == "Elementary School":
+                    self.elementary_school()
+                elif self.school_setting == "None":
+                    self.none()
+        except FileNotFoundError:
+            pass        
 
     def reset_button_colors(self):
         self.high_school_button.configure(bg="SystemButtonFace")
@@ -58,20 +73,17 @@ class Settings:
         self.none_button.configure(bg="green")
         self.school_setting = "None"
 
-    def back_to_title(self):
-        self.save_settings()
-        self.root.destroy()
-        from TitleScreen import TitleScreen
-        root = tk.Tk()
-        app = TitleScreen(root)
-        root.mainloop()
-    
     def save_settings(self):
         settings = {
             "school_setting": self.school_setting
         }
         with open(self.current_dir, 'w') as f:
             json.dump(settings, f, indent=4)
+        self.root.destroy()
+        from TitleScreen import TitleScreen
+        root = tk.Tk()
+        app = TitleScreen(root)
+        root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()

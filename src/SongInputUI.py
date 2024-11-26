@@ -7,7 +7,6 @@ import threading
 import webbrowser
 import os
 
-
 class SongInputUI:
     def __init__(self, root):
         self.current_dir = os.path.join(os.getcwd(), "src/playlist.json")
@@ -69,8 +68,8 @@ class SongInputUI:
             self.result_label.config(text="Song can be added to playlist.", fg="green")
             self.auth_label.config(text="Click here to authenticate", fg="blue", cursor="hand2")
             self.auth_label.bind("<Button-1>", lambda e: self.open_auth_link())
-            song = Song(artist, song, playlist_name)
-            app = SpotifyApp(song)
+            new_song = Song(artist, song, playlist_name)
+            app = SpotifyApp(new_song)
             threading.Thread(target=app.run).start()
         else:
             self.result_label.config(text="Song is explicit. Cannot add to playlist.", fg="red")
