@@ -42,14 +42,23 @@ class SongInputUI:
         self.auth_label = tk.Label(main_frame, text="", font=("Arial", 12), bg="#f0f0f0", fg="blue")
         self.auth_label.grid(row=6, column=0, columnspan=2, pady=10)
 
-        submit_button = tk.Button(main_frame, text="Submit", command=self.submit, font=("Arial", 12), bg="#4CAF50", fg="white")
-        submit_button.grid(row=4, column=0, columnspan=2, pady=20)
+        button_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame.grid(row=4, column=0, columnspan=2, pady=20)
 
-        reset_button = tk.Button(main_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
-        reset_button.grid(row=4, column=1, columnspan=2, pady=20)
+        submit_button = tk.Button(button_frame, text="Submit", command=self.submit, font=("Arial", 12), bg="#4CAF50", fg="white")
+        submit_button.pack(side="left", padx=5)
 
-        save_button = tk.Button(main_frame, text="Save Playlist", command=self.save_playlist, font=("Arial", 12), bg="#2196F3", fg="white")
-        save_button.grid(row=7, column=0, columnspan=2, pady=20)
+        reset_button = tk.Button(button_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
+        reset_button.pack(side="left", padx=5)
+
+        button_frame2 = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame2.grid(row=7, column=0, columnspan=2, pady=10)
+
+        save_button = tk.Button(button_frame2, text="Save Playlist", command=self.save_playlist, font=("Arial", 12), bg="#2196F3", fg="white")
+        save_button.pack(side="left", padx=5)
+
+        back_button = tk.Button(button_frame2, text="Back to Title", command=self.back, font=("Arial", 12), bg="#ffaf9e", fg="white")
+        back_button.pack(side="left")
 
         try:
             with open(self.current_dir, "r") as json_file:
@@ -92,6 +101,13 @@ class SongInputUI:
         with open(self.current_dir, "w") as json_file:
             json.dump(playlist_data, json_file, indent=4)
         self.result_label.config(text="Playlist saved to JSON file.", fg="blue")
+
+    def back(self):
+        self.root.destroy()
+        from TitleScreen import TitleScreen
+        root = tk.Tk()
+        app = TitleScreen(root)
+        root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()
