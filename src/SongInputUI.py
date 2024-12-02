@@ -46,10 +46,10 @@ class SongInputUI:
         button_frame.grid(row=4, column=0, columnspan=2, pady=20)
 
         submit_button = tk.Button(button_frame, text="Submit", command=self.submit, font=("Arial", 12), bg="#4CAF50", fg="white")
-        submit_button.pack(side="left", padx=5)
+        submit_button.pack(side="left", padx=1)
 
         reset_button = tk.Button(button_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
-        reset_button.pack(side="left", padx=5)
+        reset_button.pack(side="left", padx=1)
 
         button_frame2 = tk.Frame(main_frame, bg="#f0f0f0")
         button_frame2.grid(row=7, column=0, columnspan=2, pady=10)
@@ -71,6 +71,8 @@ class SongInputUI:
         self.song = Song("", "")
 
     def submit(self):
+        self.result_label.config(text="Loading...", fg="#eed202")
+        self.root.update()
         artist = self.entry_artist.get()
         song = self.entry_song.get()
         playlist_name = self.entry_playlist.get()
@@ -83,7 +85,6 @@ class SongInputUI:
             self.song.set_artist(artist)
             self.song.set_track(song)
             self.song.set_playlist_name(playlist_name)
-            # new_song = Song(artist, song, playlist_name)
             app = SpotifyApp(self.song)
             threading.Thread(target=app.run).start()
         else:
