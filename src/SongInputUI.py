@@ -50,6 +50,8 @@ class SongInputUI:
 
         save_button = tk.Button(main_frame, text="Save Playlist", command=self.save_playlist, font=("Arial", 12), bg="#2196F3", fg="white")
         save_button.grid(row=7, column=0, columnspan=2, pady=20)
+        
+        
 
         try:
             with open(self.current_dir, "r") as json_file:
@@ -57,6 +59,8 @@ class SongInputUI:
                 self.entry_playlist.insert(0, data.get("playlist_name", ""))
         except FileNotFoundError:
             pass
+            
+        self.song = Song("", "")
 
     def submit(self):
         artist = self.entry_artist.get()
@@ -68,8 +72,11 @@ class SongInputUI:
             self.result_label.config(text="Song can be added to playlist.", fg="green")
             self.auth_label.config(text="Click here to authenticate", fg="blue", cursor="hand2")
             self.auth_label.bind("<Button-1>", lambda e: self.open_auth_link())
-            new_song = Song(artist, song, playlist_name)
-            app = SpotifyApp(new_song)
+            self.song.set_artist(artist)
+            self.song.set_track(song)
+            self.song.set_playlist_name(playlist_name)
+            # new_song = Song(artist, song, playlist_name)
+            app = SpotifyApp(self.song)
             threading.Thread(target=app.run).start()
         else:
             self.result_label.config(text="Song is explicit. Cannot add to playlist.", fg="red")
