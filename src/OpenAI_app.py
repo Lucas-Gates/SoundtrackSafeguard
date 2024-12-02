@@ -11,7 +11,8 @@ class OpenAI_app:
         self.track = track
         self.artist = artist
         self.song = Song(self.track, self.artist)   
-        with open(r"C:\Users\dcampbell214\Documents\GitHub\pf24-team-4.2\src\settings.json", "r") as file:
+        current_dir = os.path.join(os.getcwd())
+        with open(f"{current_dir}\\src\\settings.json", "r") as file:
             self.setting = json.load(file)["school_setting"]
             print (self.setting)
         self.content = None
