@@ -45,6 +45,9 @@ class Song:
     def set_artist(self, artist):
         self.artist = artist
     
+    def set_playlist_name(self, playlist_name):
+        self.playlist_name = playlist_name
+    
 def main():
     song = Song("Dance Monkey", "Tones and I")
     print(song.get_first_lyrics())
