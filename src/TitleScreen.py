@@ -10,27 +10,20 @@ class TitleScreen:
         self.root = root
         self.root.title("Spotify Song Adder")
         self.root.geometry("600x400")
-        self.bg_image = PhotoImage(file=os.getcwd() + "\\src\\Title.png")  
+        self.bg_image = PhotoImage(file=os.getcwd() + "\\src\\Title3.png")  
         self.canvas = tk.Canvas(root, width=600, height=400)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.create_image(0, 0, image=self.bg_image, anchor="nw")
 
-        main_frame = tk.Frame(self.canvas, bg="#f0f0f0", bd=2, relief="ridge")
-        main_frame.place(relx=0.5, rely=0.5, anchor="center")
+        button_width = 100  
+        button_spacing = 30  
+        total_width = 2 * button_width + button_spacing
 
-        title_label = tk.Label(main_frame, text="Soundtrack Safeguard", font=("Arial", 24, "bold"), bg="#f0f0f0")
-        title_label.grid(row=0, column=0, columnspan=2, pady=20, padx=20, sticky="nsew")
+        start_button = tk.Button(self.canvas, text="Start", font=("Arial", 16), command=self.start, bg="#f0f0f0", bd=0, width=10)
+        start_button_window = self.canvas.create_window((600 - total_width) / 2, 350, anchor="nw", window=start_button)
 
-        start_button = tk.Button(main_frame, text="Start", font=("Arial", 16), command=self.start)
-        start_button.grid(row=1, column=0, pady=10, padx=10, sticky="e")
-
-        settings_button = tk.Button(main_frame, text="Settings", font=("Arial", 16), command=self.settings)
-        settings_button.grid(row=1, column=1, pady=10, padx=10, sticky="w")
-
-        main_frame.grid_rowconfigure(0, weight=1)
-        main_frame.grid_rowconfigure(1, weight=1)
-        main_frame.grid_columnconfigure(0, weight=1)
-        main_frame.grid_columnconfigure(1, weight=1)
+        settings_button = tk.Button(self.canvas, text="Settings", font=("Arial", 16), command=self.settings, bg="#f0f0f0", bd=0, width=10)
+        settings_button_window = self.canvas.create_window((600 - total_width) / 2 + button_width + button_spacing, 350, anchor="nw", window=settings_button)
 
     def start(self):
         self.root.destroy()

@@ -29,7 +29,7 @@ class Settings:
         self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
         self.none_button.pack(pady=10)
 
-        self.back_button = tk.Button(self.main_frame, text="Back to Title", font=("Arial", 16), command=self.save_settings)
+        self.back_button = tk.Button(self.main_frame, text="Save Settings", font=("Arial", 16), command=self.save_settings)
         self.back_button.pack(pady=10)
 
         try:
