@@ -14,23 +14,23 @@ class Settings:
         self.main_frame = tk.Frame(root, bg="#f0f0f0")
         self.main_frame.pack(padx=20, pady=10, fill="both", expand=True)
 
-        self.title_label = tk.Label(self.main_frame, text="Age Group?", font=("Arial", 24, "bold"), bg="#f0f0f0")
+        self.title_label = tk.Label(self.main_frame, text="Settings", font=("Arial", 24, "bold"), bg="#f0f0f0")
         self.title_label.pack(pady=10)
 
         self.high_school_button = tk.Button(self.main_frame, text="High School", font=("Arial", 16), bg="green", command=self.high_school)
-        self.high_school_button.pack(pady=10)
+        self.high_school_button.pack(pady=10, anchor="w")
 
         self.middle_school_button = tk.Button(self.main_frame, text="Middle School", font=("Arial", 16), command=self.middle_school)
-        self.middle_school_button.pack(pady=10)
+        self.middle_school_button.pack(pady=10, anchor="w")
 
         self.elementary_school_button = tk.Button(self.main_frame, text="Elementary School", font=("Arial", 16), command=self.elementary_school)
-        self.elementary_school_button.pack(pady=10)
+        self.elementary_school_button.pack(pady=10, anchor="w")
 
         self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
-        self.none_button.pack(pady=10)
+        self.none_button.pack(pady=10, anchor="w")
 
         self.back_button = tk.Button(self.main_frame, text="Save Settings", font=("Arial", 16), command=self.save_settings)
-        self.back_button.pack(pady=10)
+        self.back_button.pack(pady=10, anchor="w")
 
         try:
             with open(self.current_dir, "r") as json_file:
