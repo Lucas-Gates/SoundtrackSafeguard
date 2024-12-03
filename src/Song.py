@@ -21,7 +21,7 @@ class Song:
         soup = bs4.BeautifulSoup(self.lyrics.text, 'html.parser')
         lyrics_div = soup.find('div', class_=None, id=None)
         if lyrics_div:
-            lyrics = "\n".join(lyrics_div.get_text(separator="\n").strip().split("\n")[:15])
+            lyrics = "\n".join(lyrics_div.get_text(separator="\n").strip().split("\n")[:25])
         else:
             return "Lyrics not found"
         
