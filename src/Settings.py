@@ -14,7 +14,7 @@ class Settings:
         self.main_frame = tk.Frame(root, bg="#f0f0f0")
         self.main_frame.pack(padx=20, pady=10, fill="both", expand=True)
 
-        self.title_label = tk.Label(self.main_frame, text="Settings", font=("Arial", 24, "bold"), bg="#f0f0f0")
+        self.title_label = tk.Label(self.main_frame, text="Age Group?", font=("Arial", 24, "bold"), bg="#f0f0f0")
         self.title_label.pack(pady=10)
 
         self.high_school_button = tk.Button(self.main_frame, text="High School", font=("Arial", 16), bg="green", command=self.high_school)
