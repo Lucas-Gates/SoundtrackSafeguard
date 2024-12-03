@@ -56,9 +56,9 @@ class OpenAI_app:
         return response.choices[0].message.content.strip().lower() == "yes"
     
 
-# def main():
-#     openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
-#     print(openai_app.check_song_explicitness())
+def main():
+    openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
+    print(openai_app.check_song_explicitness())
         
-# if __name__ == "__main__":
-#     main()
+if __name__ == "__main__":
+    main()
