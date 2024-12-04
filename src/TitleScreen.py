@@ -10,7 +10,7 @@ class TitleScreen:
         self.root = root
         self.root.title("Spotify Song Adder")
         self.root.geometry("600x400")
-        self.bg_image = PhotoImage(file=os.getcwd() + "\\src\\Title3.png")  
+        self.bg_image = PhotoImage(file=os.getcwd() + "\\src\\Title4.png")  
         self.canvas = tk.Canvas(root, width=600, height=400)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.create_image(0, 0, image=self.bg_image, anchor="nw")

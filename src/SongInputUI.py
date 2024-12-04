@@ -6,6 +6,7 @@ import tkinter as tk
 import threading
 import webbrowser
 import os
+import time
 
 class SongInputUI:
     def __init__(self, root):
@@ -13,36 +14,36 @@ class SongInputUI:
         self.root = root
         self.root.title("Add Song to Playlist")
         self.root.geometry("600x400") 
-        self.root.configure(bg="#f0f0f0")  
+        self.root.configure(bg="#66ac74")  
 
-        main_frame = tk.Frame(root, bg="#f0f0f0")
+        main_frame = tk.Frame(root, bg="#66ac74")
         main_frame.pack(padx=20, pady=20, fill="both", expand=True)
 
-        label = tk.Label(main_frame, text="Enter song details:", font=("Arial", 16, "bold"), bg="#f0f0f0")
+        label = tk.Label(main_frame, text="Enter song details:", font=("Arial", 16, "bold"), bg="#66ac74")
         label.grid(row=0, column=0, columnspan=2, pady=10)
 
-        playlist_label = tk.Label(main_frame, text="Playlist Name:", font=("Arial", 12), bg="#f0f0f0")
+        playlist_label = tk.Label(main_frame, text="Playlist Name:", font=("Arial", 12), bg="#66ac74")
         playlist_label.grid(row=1, column=0, padx=10, pady=5, sticky="e")
         self.entry_playlist = tk.Entry(main_frame, width=40, font=("Arial", 12))
         self.entry_playlist.grid(row=1, column=1, padx=10, pady=5)
 
-        song_label = tk.Label(main_frame, text="Song Title:", font=("Arial", 12), bg="#f0f0f0")
+        song_label = tk.Label(main_frame, text="Song Title:", font=("Arial", 12), bg="#66ac74")
         song_label.grid(row=2, column=0, padx=10, pady=5, sticky="e")
         self.entry_song = tk.Entry(main_frame, width=40, font=("Arial", 12))
         self.entry_song.grid(row=2, column=1, padx=10, pady=5)
 
-        artist_label = tk.Label(main_frame, text="Artist Name:", font=("Arial", 12), bg="#f0f0f0")
+        artist_label = tk.Label(main_frame, text="Artist Name:", font=("Arial", 12), bg="#66ac74")
         artist_label.grid(row=3, column=0, padx=10, pady=5, sticky="e")
         self.entry_artist = tk.Entry(main_frame, width=40, font=("Arial", 12))
         self.entry_artist.grid(row=3, column=1, padx=10, pady=5)
 
-        self.result_label = tk.Label(main_frame, text="", font=("Arial", 12), bg="#f0f0f0")
+        self.result_label = tk.Label(main_frame, text="", font=("Arial", 12), bg="#66ac74")
         self.result_label.grid(row=5, column=0, columnspan=2, pady=10)
 
-        self.auth_label = tk.Label(main_frame, text="", font=("Arial", 12), bg="#f0f0f0", fg="blue")
+        self.auth_label = tk.Label(main_frame, text="", font=("Arial", 12), bg="#66ac74", fg="blue")
         self.auth_label.grid(row=6, column=0, columnspan=2, pady=10)
 
-        button_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame = tk.Frame(main_frame, bg="#66ac74")
         button_frame.grid(row=4, column=0, columnspan=2, pady=20)
 
         submit_button = tk.Button(button_frame, text="Submit", command=self.submit, font=("Arial", 12), bg="#4CAF50", fg="white")
@@ -51,7 +52,7 @@ class SongInputUI:
         reset_button = tk.Button(button_frame, text="Reset", command=self.reset, font=("Arial", 12), bg="#f44336", fg="white")
         reset_button.pack(side="left", padx=1)
 
-        button_frame2 = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame2 = tk.Frame(main_frame, bg="#66ac74")
         button_frame2.grid(row=7, column=0, columnspan=2, pady=10)
 
         save_button = tk.Button(button_frame2, text="Save Playlist", command=self.save_playlist, font=("Arial", 12), bg="#2196F3", fg="white")
@@ -71,8 +72,14 @@ class SongInputUI:
         self.song = Song("", "")
 
     def submit(self):
-        self.result_label.config(text="Loading...", fg="#eed202")
+        self.result_label.config(text="Loading", fg="#eed202")
         self.root.update()
+        for i in range(3):
+            for j in range(3):
+                time.sleep(1)
+                self.result_label.config(text=f"Loading{"." * (j+1)}", fg="#eed202")
+                self.root.update()
+
         artist = self.entry_artist.get()
         song = self.entry_song.get()
         playlist_name = self.entry_playlist.get()
