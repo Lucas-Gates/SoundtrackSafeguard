@@ -4,17 +4,17 @@ from spotipy import Spotify
 from spotipy.oauth2 import SpotifyOAuth
 from spotipy.cache_handler import FlaskSessionCacheHandler
 from Song import Song
-        
-        
+
+
 class SpotifyApp:
     def __init__(self, song: Song):
         self.app = Flask(__name__)
         self.app.config["SECRET_KEY"] = os.urandom(64)
-        
+
         self.client_id = "b9387b2f8b6943bca874255624b5015e"
         self.client_secret = "99017979af3d4d3f94d13392e97586a5"
         self.client_uri = "http://localhost:8888/callback"
-        self.scope = 'playlist-modify-public'
+        self.scope = "playlist-modify-public"
         self.cache_handler = FlaskSessionCacheHandler(session)
         self.sp_oauth = SpotifyOAuth(
             client_id=self.client_id,
@@ -22,7 +22,7 @@ class SpotifyApp:
             redirect_uri=self.client_uri,
             scope=self.scope,
             cache_handler=self.cache_handler,
-            show_dialog=True
+            show_dialog=True,
         )
         self.sp = None
 
@@ -33,13 +33,12 @@ class SpotifyApp:
         self.playlist_id = None
         self.authenticated = False
 
-
-        self.app.add_url_rule('/', 'home', self.home)
-        self.app.add_url_rule('/authenticate', 'authenticate', self.authenticate)
-        self.app.add_url_rule('/callback', 'callback', self.callback)
-        self.app.add_url_rule('/get_playlist', 'get_playlist', self.get_playlist)
-        self.app.add_url_rule('/add_song', 'add_song', self.add_song)
-        self.app.add_url_rule('/logout', 'logout', self.logout)
+        self.app.add_url_rule("/", "home", self.home)
+        self.app.add_url_rule("/authenticate", "authenticate", self.authenticate)
+        self.app.add_url_rule("/callback", "callback", self.callback)
+        self.app.add_url_rule("/get_playlist", "get_playlist", self.get_playlist)
+        self.app.add_url_rule("/add_song", "add_song", self.add_song)
+        self.app.add_url_rule("/logout", "logout", self.logout)
 
     def authenticate(self):
         token_info = self.cache_handler.get_cached_token()
@@ -52,17 +51,16 @@ class SpotifyApp:
 
     def home(self):
         if not self.authenticated:
-            return redirect(url_for('authenticate'))
-        
-        return redirect(url_for('get_playlist'))
-        
+            return redirect(url_for("authenticate"))
+
+        return redirect(url_for("get_playlist"))
 
     def callback(self):
-        token_info = self.sp_oauth.get_access_token(request.args['code'])
+        token_info = self.sp_oauth.get_access_token(request.args["code"])
         self.cache_handler.save_token_to_cache(token_info)
         self.sp = Spotify(auth_manager=self.sp_oauth)
-        return redirect(url_for('get_playlist'))
-    
+        return redirect(url_for("get_playlist"))
+
     # def get_first_lyrics(self):
     #     if not self.authenticated:
     #         return redirect(url_for('authenticate'))
@@ -70,25 +68,27 @@ class SpotifyApp:
 
     def get_playlist(self):
         if not self.authenticated:
-            return redirect(url_for('authenticate'))
-        
+            return redirect(url_for("authenticate"))
+
         self.playlists = self.sp.current_user_playlists()
-        playlist_names = [playlist['name'] for playlist in self.playlists['items']]
-        playlist_ids = [playlist['id'] for playlist in self.playlists['items']]
-        self.playlist_id = playlist_ids[playlist_names.index(self.song.playlist_name)]        
-        
-        return redirect(url_for('add_song'))
+        playlist_names = [playlist["name"] for playlist in self.playlists["items"]]
+        playlist_ids = [playlist["id"] for playlist in self.playlists["items"]]
+        self.playlist_id = playlist_ids[playlist_names.index(self.song.playlist_name)]
+
+        return redirect(url_for("add_song"))
 
     def add_song(self):
         if not self.authenticated:
-            return redirect(url_for('authenticate'))
-        
-        self.sp.playlist_add_items(self.playlist_id, [f"spotify:track:{self.song.get_song_id(self.sp)}"])
+            return redirect(url_for("authenticate"))
+
+        self.sp.playlist_add_items(
+            self.playlist_id, [f"spotify:track:{self.song.get_song_id(self.sp)}"]
+        )
         return "Song added to playlist"
-    
+
     def logout(self):
         session.clear()
-        return redirect(url_for('home'))
+        return redirect(url_for("home"))
 
     def run(self):
         self.app.run(debug=False, port=8888)
@@ -96,13 +96,13 @@ class SpotifyApp:
     def set_song(self, song):
         self.song = song
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     artist = "King Von"
     track = "Took her to te O"
     playlist_name = "Practice Playlist"
 
     user_song = Song(track, artist, playlist_name)
-    
+
     app = SpotifyApp(user_song)
     app.run()
-
