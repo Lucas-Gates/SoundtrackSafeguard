@@ -19,6 +19,8 @@ class OpenAI_app:
                 data = json.load(file)
                 self.setting = data["school_setting"]
                 self.cleared_songs = data["cleared_songs"]
+                self.blacklisted_songs = data["blacklisted_songs"]
+                self.blacklisted_artists = data["blacklisted_artists"]
         except FileNotFoundError:
             self.setting = setting
         except json.JSONDecodeError:
@@ -45,6 +47,10 @@ class OpenAI_app:
     def check_song_explicitness(self) -> bool:
         if not self.content:
             return False
+        if self.song.get_artist() in self.blacklisted_artists:
+            return True
+        if self.song.get_track() in self.blacklisted_songs:
+            return True
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[

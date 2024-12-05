@@ -1,5 +1,13 @@
 {
-    "school_setting": "Elementary School",
+    "school_setting": "Middle School",
     "playlist_name": "Practice Playlist",
-    "cleared_songs": ["took her to the o"]
+    "cleared_songs": [
+        "took her to the o"
+    ],
+    "blacklisted_songs": [
+        "22"
+    ],
+    "blacklisted_artists": [
+        "Taylor Swift"
+    ]
 }
