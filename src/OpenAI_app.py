@@ -10,13 +10,20 @@ class OpenAI_app:
         self.client = OpenAI(api_key=self.OPENAI_API_KEY)
         self.track = track
         self.artist = artist
-        self.song = Song(self.track, self.artist)   
+        self.song = Song(self.track, self.artist)
         current_dir = os.path.join(os.getcwd())
-        with open(f"{current_dir}\\src\\settings.json", "r") as file:
-            self.setting = json.load(file)["school_setting"]
-            print (self.setting)
+        
+        try:
+            with open(f"{current_dir}\\src\\save_data.json", "r") as file:
+                self.setting = json.load(file)["school_setting"]
+                print(self.setting)
+        except FileNotFoundError:
+            self.setting = setting
+        except json.JSONDecodeError:
+            self.setting = setting
+            
         self.content = None
-        match(self.setting):
+        match self.setting:
             case "Elementary School":
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for an elementary environment. if no artist choose most popular. respond Yes/No."
             case "Middle School":
@@ -34,31 +41,27 @@ class OpenAI_app:
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
-                {
-                    "role": "system",
-                    "content": self.content
-                }, 
+                {"role": "system", "content": self.content},
                 {
                     "role": "user",
-                    "content": f"{self.track} by {self.artist}. Lyrics: {self.song.get_first_lyrics()}"
-                }
+                    "content": f"{self.track} by {self.artist}. Lyrics: {self.song.get_first_lyrics()}",
+                },
             ],
             temperature=0,
             max_tokens=100,
             top_p=1,
             frequency_penalty=0,
             presence_penalty=0,
-            response_format={
-                "type": "text"
-            },
-            store=True
+            response_format={"type": "text"},
+            store=True,
         )
         return response.choices[0].message.content.strip().lower() == "yes"
-    
+
 
 def main():
     openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
     print(openai_app.check_song_explicitness())
-        
+
+
 if __name__ == "__main__":
     main()
