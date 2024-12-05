@@ -139,8 +139,8 @@ class SongInputUI:
                 text="Click here to authenticate", fg="blue", cursor="hand2"
             )
             self.auth_label.bind("<Button-1>", lambda e: self.open_auth_link())
-            self.song.set_artist(artist)
-            self.song.set_track(song)
+            self.song.set_artist(artist.lower())
+            self.song.set_track(song.lower())
             self.song.set_playlist_name(playlist_name)
             app = SpotifyApp(self.song)
             threading.Thread(target=app.run).start()

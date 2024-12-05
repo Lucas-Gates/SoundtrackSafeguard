@@ -12,17 +12,20 @@ class OpenAI_app:
         self.artist = artist
         self.song = Song(self.track, self.artist)
         current_dir = os.path.join(os.getcwd())
+        self.cleared_songs = []
         
         try:
             with open(f"{current_dir}\\src\\save_data.json", "r") as file:
-                self.setting = json.load(file)["school_setting"]
-                print(self.setting)
+                data = json.load(file)
+                self.setting = data["school_setting"]
+                self.cleared_songs = data["cleared_songs"]
         except FileNotFoundError:
             self.setting = setting
         except json.JSONDecodeError:
             self.setting = setting
             
         self.content = None
+        
         match self.setting:
             case "Elementary School":
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for an elementary environment. if no artist choose most popular. respond Yes/No."
@@ -35,6 +38,10 @@ class OpenAI_app:
             case _:
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
 
+        if self.song.get_track() in self.cleared_songs:
+            self.content = None
+
+            
     def check_song_explicitness(self) -> bool:
         if not self.content:
             return False
@@ -59,7 +66,7 @@ class OpenAI_app:
 
 
 def main():
-    openai_app = OpenAI_app("Juno", "Sabrina Carpenter", "none")
+    openai_app = OpenAI_app("took her to the o", "king von", "none")
     print(openai_app.check_song_explicitness())
 
 
