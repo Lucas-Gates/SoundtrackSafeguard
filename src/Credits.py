@@ -5,9 +5,20 @@ root.title("Credits")
 root.geometry("800x600")
 
 credits = [
+    "Lucas Gates: Project Manager",
+    "Coleson Mott: Lead Programmer",
+    "Deacon Campbell: Co-Programmer",
+    "Justice Lugo: Beautiful Soup Expert",
+    "Coleson Mott & Deacon Campbell: Idea Engineers",
     "Lucas Gates: UI Creator",
-    "Coleson Mott: Spotify Director",
-    "Deacon Campbell: AI Wrangler"
+    "Coleson Mott: Audio Aficionado",
+    "Deacon Campbell: AI Wrangler",
+    "Lucas Gates: Tkinter Tinkerer",
+    "Coleson Mott: Flask Architect",
+    "Deacon Campbell & His Wrangled AI: Name Comer-Upper",
+    "Coleson Mott & Deacon's AI: Logo Connoisseurs",
+    "Lucas Gates: Ticket Birth-Master",
+    "Carson Calvert: Just a chill guy"
 ]
 
 canvas = tk.Canvas(root, width=800, height=600, bg="black")
