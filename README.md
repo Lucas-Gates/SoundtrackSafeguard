@@ -1,1 +1,2 @@
 # pf24-team-4.2-web-comparison-tool
+This is a program that makes spotify safe for classrooms! This program has the ability to restrict songs with certain language, meaning, artists and even more! The way you use this program is to simply run the main.py file! You have the ability to save a certain playlist to memory for quick song adding, the ability to save the content restrictions to memory, ban certain "hip" words or curse words. The possibilities are near endless with the "Soundtrack Safeguard".
