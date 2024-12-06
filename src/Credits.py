@@ -8,6 +8,7 @@ class Credits:
         self.root.geometry("850x400")
 
         self.credits = [
+            "Soundtrack Safeguard Team: The Dream Team",
             "Lucas Gates: Project Manager",
             "Coleson Mott: Lead Programmer",
             "Deacon Campbell: Co-Programmer",

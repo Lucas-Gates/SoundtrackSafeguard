@@ -19,14 +19,14 @@ class TitleScreen:
         button_width, button_spacing, total_width = 100, 30, 360
         start_x = (600 - total_width) / 2
 
-        start_button = tk.Button(self.canvas, text="Credits", font=("Arial", 16), command=self.credits, bg="#f0f0f0", bd=0, width=10)
-        self.canvas.create_window(start_x, 350, anchor="nw", window=start_button)
+        credits_button = tk.Button(self.canvas, text="Credits", font=("Arial", 16), command=self.credits, bg="#f0f0f0", bd=0, width=10)
+        self.canvas.create_window(start_x, 350, anchor="nw", window=credits_button)
 
-        settings_button = tk.Button(self.canvas, text="Start", font=("Arial", 16), command=self.start, bg="#f0f0f0", bd=0, width=10)
-        self.canvas.create_window(start_x + button_width + button_spacing, 350, anchor="nw", window=settings_button)
+        start_button = tk.Button(self.canvas, text="Start", font=("Arial", 16), command=self.start, bg="#f0f0f0", bd=0, width=10)
+        self.canvas.create_window(start_x + button_width + button_spacing, 350, anchor="nw", window=start_button)
 
-        credits_button = tk.Button(self.canvas, text="Settings", font=("Arial", 16), command=self.settings, bg="#f0f0f0", bd=0, width=10)
-        self.canvas.create_window(start_x + 2 * (button_width + button_spacing), 350, anchor="nw", window=credits_button)
+        settings_button = tk.Button(self.canvas, text="Settings", font=("Arial", 16), command=self.settings, bg="#f0f0f0", bd=0, width=10)
+        self.canvas.create_window(start_x + 2 * (button_width + button_spacing), 350, anchor="nw", window=settings_button)
 
     def start(self):
         self.root.destroy()
