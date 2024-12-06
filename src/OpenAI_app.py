@@ -12,7 +12,6 @@ class OpenAI_app:
         self.artist = artist
         self.song = Song(self.track, self.artist)
         current_dir = os.path.join(os.getcwd())
-        self.cleared_songs = []
         
         try:
             with open(f"{current_dir}\\src\\save_data.json", "r") as file:
@@ -21,10 +20,12 @@ class OpenAI_app:
                 self.cleared_songs = data["cleared_songs"]
                 self.blacklisted_songs = data["blacklisted_songs"]
                 self.blacklisted_artists = data["blacklisted_artists"]
+                self.blacklisted_words = data["blacklisted_words"]
         except FileNotFoundError:
             self.setting = setting
         except json.JSONDecodeError:
             self.setting = setting
+
             
         self.content = None
         
@@ -47,10 +48,13 @@ class OpenAI_app:
     def check_song_explicitness(self) -> bool:
         if not self.content:
             return False
-        if self.song.get_artist() in self.blacklisted_artists:
+        if self.song.get_artist().lower() in self.blacklisted_artists:
             return True
-        if self.song.get_track() in self.blacklisted_songs:
+        if self.song.get_track().lower() in self.blacklisted_songs:
             return True
+        if any(word in self.song.get_first_lyrics().lower() for word in self.blacklisted_words):
+            return True
+        
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
