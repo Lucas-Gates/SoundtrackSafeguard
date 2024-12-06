@@ -8,6 +8,10 @@
         "22"
     ],
     "blacklisted_artists": [
-        "Taylor Swift"
+        "taylor swift"
+    ],
+    "blacklisted_words": [
+        "skibidy",
+        "skibidi"
     ]
 }
