@@ -145,6 +145,7 @@ class Settings:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
+        root.iconbitmap("src\\title1.ico")
         app = TitleScreen(root)  
         root.mainloop()
 

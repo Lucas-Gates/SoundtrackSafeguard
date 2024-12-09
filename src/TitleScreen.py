@@ -27,11 +27,12 @@ class TitleScreen:
 
         settings_button = tk.Button(self.canvas, text="Settings", font=("Arial", 16), command=self.settings, bg="#f0f0f0", bd=0, width=10)
         self.canvas.create_window(start_x + 2 * (button_width + button_spacing), 350, anchor="nw", window=settings_button)
-        
+
 
     def start(self):
         self.root.destroy()
         root = tk.Tk()
+        root.iconbitmap("src\\title1.ico")
         app = SongInputUI(root)
 
         root.mainloop()
@@ -39,12 +40,14 @@ class TitleScreen:
     def settings(self):
         self.root.destroy()
         root = tk.Tk()
+        root.iconbitmap("src\\title1.ico")
         app = Settings(root)
         root.mainloop()
 
     def credits(self):
         self.root.destroy()
         root = tk.Tk()
+        root.iconbitmap("src\\title1.ico")
         app = Credits(root)
         root.mainloop()
 
