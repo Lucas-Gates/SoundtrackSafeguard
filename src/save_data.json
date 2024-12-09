@@ -1,16 +1,24 @@
 {
     "school_setting": "High School",
     "playlist_name": "My Playlist #2",
-    "cleared_songs": [
-        "took her to the o"
-    ],
     "blacklisted_songs": [
-        "22"
+        "22",
+        "money trees",
+        "olivia rodrigo"
     ],
     "blacklisted_artists": [
-        "taylor swift"
+        "taylor swift",
+        "kendrick lamar",
+        "good 4 you"
     ],
     "blacklisted_words": [
         "skibidi"
-    ]
+    ],
+    "whitelisted_songs": [
+        "crazy story pt3",
+        "22"
+    ],
+    "whitelist_song": "",
+    "blacklist_artist": "",
+    "blacklist_song": ""
 }

@@ -17,7 +17,7 @@ class OpenAI_app:
             with open(f"{current_dir}\\src\\save_data.json", "r") as file:
                 data = json.load(file)
                 self.setting = data["school_setting"]
-                self.cleared_songs = data["cleared_songs"]
+                self.whitelisted_songs = data["whitelisted_songs"]
                 self.blacklisted_songs = data["blacklisted_songs"]
                 self.blacklisted_artists = data["blacklisted_artists"]
                 self.blacklisted_words = data["blacklisted_words"]
@@ -41,7 +41,7 @@ class OpenAI_app:
             case _:
                 self.content = "You are given a song, artist, and the first lyrics. Determine if songs are explicit in meaning/words/innuendos/etc or is controversial for a high school environment. if no artist choose most popular. respond Yes/No."
 
-        if self.song.get_track() in self.cleared_songs:
+        if self.song.get_track() in self.whitelisted_songs:
             self.content = None
 
             
