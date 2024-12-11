@@ -33,21 +33,30 @@ class Settings:
         self.input_frame = tk.Frame(self.main_frame, bg="#66ac74")
         self.input_frame.place(x=500, y=50)
 
-        self.whitelist_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
-        self.whitelist_entry.grid(row=0, column=1, padx=5, pady=5, sticky="w")
+        self.input_frame.columnconfigure(0, weight=1)
+        self.input_frame.columnconfigure(1, weight=1)
+
+        self.whitelist_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=18)
+        self.whitelist_entry.grid(row=0, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
         self.set_placeholder(self.whitelist_entry, "Whitelist Song")
 
-        self.blacklist_artist_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
-        self.blacklist_artist_entry.grid(row=1, column=1, padx=5, pady=5, sticky="w")
+        self.blacklist_artist_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=18)
+        self.blacklist_artist_entry.grid(row=1, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
         self.set_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
 
-        self.blacklist_song_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
-        self.blacklist_song_entry.grid(row=2, column=1, padx=5, pady=5, sticky="w")
+        self.blacklist_song_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=18)
+        self.blacklist_song_entry.grid(row=2, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
         self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
 
-        self.blacklist_word_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
-        self.blacklist_word_entry.grid(row=3, column=1, padx=5, pady=5, sticky="w")
+        self.blacklist_word_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=18)
+        self.blacklist_word_entry.grid(row=3, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
         self.set_placeholder(self.blacklist_word_entry, "Blacklist Word")
+
+        self.view_settings_button = tk.Button(self.input_frame, text="View Settings", font=("Arial", 12), width=9)
+        self.view_settings_button.grid(row=4, column=0, padx=5, pady=5, sticky="ew")
+
+        self.submit_button = tk.Button(self.input_frame, text="Submit", font=("Arial", 12), command=self.save_input, width=9)
+        self.submit_button.grid(row=4, column=1, padx=5, pady=5, sticky="ew")
 
         self.save_button = tk.Button(self.main_frame, text="Save Settings", font=("Arial", 16), command=self.save_settings)
         self.save_button.place(relx=0.5, rely=0.9, anchor="center")
