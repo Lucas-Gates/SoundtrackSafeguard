@@ -7,7 +7,7 @@ class Settings:
         self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
         self.root = root
         self.root.title("Settings")
-        self.root.geometry("800x400")
+        self.root.geometry("600x400")
         self.root.configure(bg="#66ac74")
         self.school_setting = "High School"
 
@@ -29,9 +29,8 @@ class Settings:
         self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
         self.none_button.pack(pady=10, anchor="w")
 
-        # Create a frame for the input fields and labels
         self.input_frame = tk.Frame(self.main_frame, bg="#66ac74")
-        self.input_frame.place(x=500, y=50)
+        self.input_frame.place(x=300, y=100) 
 
         self.input_frame.columnconfigure(0, weight=1)
         self.input_frame.columnconfigure(1, weight=1)
@@ -51,6 +50,11 @@ class Settings:
         self.blacklist_word_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=18)
         self.blacklist_word_entry.grid(row=3, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
         self.set_placeholder(self.blacklist_word_entry, "Blacklist Word")
+        self.confirm_button = tk.Button(self.input_frame, font=("Arial", 16), text="Confirm", command=self.save_input, bg="#4CAF50", fg="white")
+        self.confirm_button.grid(row=3, column=1, padx=5, pady=5, sticky="w")
+
+        self.reset_button = tk.Button(self.input_frame, font=("Arial", 16), text="Reset", command=self.reset_input, bg="#f44336", fg="white")
+        self.reset_button.grid(row=3, column=2, padx=5, pady=5, sticky="w")
 
         self.view_settings_button = tk.Button(self.input_frame, text="View Settings", font=("Arial", 12), width=9)
         self.view_settings_button.grid(row=4, column=0, padx=5, pady=5, sticky="ew")
@@ -79,31 +83,28 @@ class Settings:
                 self.whitelist_entry.insert(0, data.get("whitelist_song", ""))
                 self.blacklist_artist_entry.insert(0, data.get("blacklist_artist", ""))
                 self.blacklist_song_entry.insert(0, data.get("blacklist_song", ""))
-                self.blacklist_word_entry.insert(0, data.get("blacklist_word", ""))
         except (FileNotFoundError, AttributeError, json.JSONDecodeError):
             pass
 
-        # Bind the Return key to the save_input method
         self.whitelist_entry.bind("<Return>", self.save_input)
         self.blacklist_artist_entry.bind("<Return>", self.save_input)
         self.blacklist_song_entry.bind("<Return>", self.save_input)
-        self.blacklist_word_entry.bind("<Return>", self.save_input)
 
     def set_placeholder(self, entry, placeholder):
         entry.insert(0, placeholder)
         entry.config(fg='grey')
         entry.bind("<FocusIn>", lambda event: self.clear_placeholder(event, placeholder))
-        entry.bind("<FocusOut>", lambda event: self.add_placeholder(event.widget, placeholder))
+        entry.bind("<FocusOut>", lambda event: self.add_placeholder(event, placeholder))
 
     def clear_placeholder(self, event, placeholder):
         if event.widget.get() == placeholder:
             event.widget.delete(0, tk.END)
             event.widget.config(fg='black')
 
-    def add_placeholder(self, widget, placeholder):
-        if not widget.get():
-            widget.insert(0, placeholder)
-            widget.config(fg='grey')
+    def add_placeholder(self, event, placeholder):
+        if not event.widget.get():
+            event.widget.insert(0, placeholder)
+            event.widget.config(fg='grey')
 
     def reset_button_colors(self):
         self.high_school_button.configure(bg="SystemButtonFace")
@@ -131,31 +132,25 @@ class Settings:
         self.none_button.configure(bg="green")
         self.school_setting = "None"
 
-    def save_input(self, event):
+    def save_input(self, event=None):
         whitelist_song = self.whitelist_entry.get()
         blacklist_artist = self.blacklist_artist_entry.get()
         blacklist_song = self.blacklist_song_entry.get()
-        blacklist_word = self.blacklist_word_entry.get()
 
-        if whitelist_song and whitelist_song != "Whitelist Song":
+        if whitelist_song:
             if "whitelisted_songs" not in self.previous_settings:
                 self.previous_settings["whitelisted_songs"] = []
             self.previous_settings["whitelisted_songs"].append(whitelist_song)
         
-        if blacklist_artist and blacklist_artist != "Blacklist Artist":
+        if blacklist_artist:
             if "blacklisted_artists" not in self.previous_settings:
                 self.previous_settings["blacklisted_artists"] = []
             self.previous_settings["blacklisted_artists"].append(blacklist_artist)
         
-        if blacklist_song and blacklist_song != "Blacklist Song":
+        if blacklist_song:
             if "blacklisted_songs" not in self.previous_settings:
                 self.previous_settings["blacklisted_songs"] = []
             self.previous_settings["blacklisted_songs"].append(blacklist_song)
-        
-        if blacklist_word and blacklist_word != "Blacklist Word":
-            if "blacklisted_words" not in self.previous_settings:
-                self.previous_settings["blacklisted_words"] = []
-            self.previous_settings["blacklisted_words"].append(blacklist_word)
 
         with open(self.current_dir, "w") as f:
             json.dump(self.previous_settings, f, indent=4)
@@ -163,11 +158,17 @@ class Settings:
         self.whitelist_entry.delete(0, tk.END)
         self.blacklist_artist_entry.delete(0, tk.END)
         self.blacklist_song_entry.delete(0, tk.END)
-        self.blacklist_word_entry.delete(0, tk.END)
-        self.add_placeholder(self.whitelist_entry, "Whitelist Song")
-        self.add_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
-        self.add_placeholder(self.blacklist_song_entry, "Blacklist Song")
-        self.add_placeholder(self.blacklist_word_entry, "Blacklist Word")
+        self.set_placeholder(self.whitelist_entry, "Whitelist Song")
+        self.set_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
+        self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
+
+    def reset_input(self):
+        self.whitelist_entry.delete(0, tk.END)
+        self.blacklist_artist_entry.delete(0, tk.END)
+        self.blacklist_song_entry.delete(0, tk.END)
+        self.set_placeholder(self.whitelist_entry, "Whitelist Song")
+        self.set_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
+        self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
 
     def save_settings(self):
         self.previous_settings.update({
