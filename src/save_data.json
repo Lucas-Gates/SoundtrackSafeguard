@@ -1,22 +1,8 @@
 {
     "school_setting": "Elementary School",
     "playlist_name": "My Playlist #2",
-    "blacklisted_songs": [
-        "22",
-        "money trees",
-        "olivia rodrigo"
-    ],
-    "blacklisted_artists": [
-        "kendrick lamar",
-        "king von"
-    ],
-    "blacklisted_words": [
-        "skibidi"
-    ],
-    "whitelisted_songs": [
-        "crazy story pt3",
-        "22",
-        "billie jean",
-        "took her to the o"
-    ]
+    "blacklisted_songs": [],
+    "blacklisted_artists": [],
+    "blacklisted_words": [],
+    "whitelisted_songs": []
 }
