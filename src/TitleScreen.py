@@ -4,9 +4,11 @@ from SongInputUI import SongInputUI
 from Settings import Settings
 from Credits import Credits
 import os
+from Icon import Icon
 
-class TitleScreen:
+class TitleScreen(Icon):
     def __init__(self, root):
+        super().__init__(root, "src\\title1.ico")
         self.current_dir = os.path.join(os.getcwd())
         self.root = root
         self.root.title("Soundtrack Safeguard") 
