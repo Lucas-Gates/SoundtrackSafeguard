@@ -7,7 +7,7 @@ class Settings:
         self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
         self.root = root
         self.root.title("Settings")
-        self.root.geometry("800x400")
+        self.root.geometry("600x400")
         self.root.configure(bg="#66ac74")
         self.school_setting = "High School"
 
@@ -29,9 +29,8 @@ class Settings:
         self.none_button = tk.Button(self.main_frame, text="None", font=("Arial", 16), command=self.none)
         self.none_button.pack(pady=10, anchor="w")
 
-        # Create a frame for the input fields and labels
         self.input_frame = tk.Frame(self.main_frame, bg="#66ac74")
-        self.input_frame.place(x=500, y=50)
+        self.input_frame.place(x=300, y=100) 
 
         self.whitelist_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
         self.whitelist_entry.grid(row=0, column=1, padx=5, pady=5, sticky="w")
@@ -44,6 +43,12 @@ class Settings:
         self.blacklist_song_entry = tk.Entry(self.input_frame, font=("Arial", 16), width=30)
         self.blacklist_song_entry.grid(row=2, column=1, padx=5, pady=5, sticky="w")
         self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
+
+        self.confirm_button = tk.Button(self.input_frame, font=("Arial", 16), text="Confirm", command=self.save_input, bg="#4CAF50", fg="white")
+        self.confirm_button.grid(row=3, column=1, padx=5, pady=5, sticky="w")
+
+        self.reset_button = tk.Button(self.input_frame, font=("Arial", 16), text="Reset", command=self.reset_input, bg="#f44336", fg="white")
+        self.reset_button.grid(row=3, column=2, padx=5, pady=5, sticky="w")
 
         self.save_button = tk.Button(self.main_frame, text="Save Settings", font=("Arial", 16), command=self.save_settings)
         self.save_button.place(relx=0.5, rely=0.9, anchor="center")
@@ -69,7 +74,6 @@ class Settings:
         except (FileNotFoundError, AttributeError, json.JSONDecodeError):
             pass
 
-        # Bind the Return key to the save_input method
         self.whitelist_entry.bind("<Return>", self.save_input)
         self.blacklist_artist_entry.bind("<Return>", self.save_input)
         self.blacklist_song_entry.bind("<Return>", self.save_input)
@@ -116,7 +120,7 @@ class Settings:
         self.none_button.configure(bg="green")
         self.school_setting = "None"
 
-    def save_input(self, event):
+    def save_input(self, event=None):
         whitelist_song = self.whitelist_entry.get()
         blacklist_artist = self.blacklist_artist_entry.get()
         blacklist_song = self.blacklist_song_entry.get()
@@ -142,6 +146,17 @@ class Settings:
         self.whitelist_entry.delete(0, tk.END)
         self.blacklist_artist_entry.delete(0, tk.END)
         self.blacklist_song_entry.delete(0, tk.END)
+        self.set_placeholder(self.whitelist_entry, "Whitelist Song")
+        self.set_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
+        self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
+
+    def reset_input(self):
+        self.whitelist_entry.delete(0, tk.END)
+        self.blacklist_artist_entry.delete(0, tk.END)
+        self.blacklist_song_entry.delete(0, tk.END)
+        self.set_placeholder(self.whitelist_entry, "Whitelist Song")
+        self.set_placeholder(self.blacklist_artist_entry, "Blacklist Artist")
+        self.set_placeholder(self.blacklist_song_entry, "Blacklist Song")
 
     def save_settings(self):
         self.previous_settings.update({

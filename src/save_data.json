@@ -4,11 +4,19 @@
     "blacklisted_songs": [
         "22",
         "money trees",
-        "olivia rodrigo"
+        "olivia rodrigo",
+        "Blacklist Song",
+        "Blacklist Song",
+        "Blacklist Song",
+        "Blacklist Song"
     ],
     "blacklisted_artists": [
         "kendrick lamar",
-        "king von"
+        "king von",
+        "Blacklist Artist",
+        "Blacklist Artist",
+        "Blacklist Artist",
+        "Blacklist Artist"
     ],
     "blacklisted_words": [
         "skibidi"
@@ -17,6 +25,10 @@
         "crazy story pt3",
         "22",
         "billie jean",
-        "took her to the o"
+        "took her to the o",
+        "Whitelist Song",
+        "n",
+        "Whitelist Song",
+        "Whitelist Song"
     ]
 }
