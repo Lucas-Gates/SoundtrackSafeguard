@@ -71,30 +71,28 @@ class Settings:
                 self.whitelist_entry.insert(0, data.get("whitelist_song", ""))
                 self.blacklist_artist_entry.insert(0, data.get("blacklist_artist", ""))
                 self.blacklist_song_entry.insert(0, data.get("blacklist_song", ""))
-                self.blacklist_word_entry.insert(0, data.get("blacklist_word", ""))
         except (FileNotFoundError, AttributeError, json.JSONDecodeError):
             pass
 
         self.whitelist_entry.bind("<Return>", self.save_input)
         self.blacklist_artist_entry.bind("<Return>", self.save_input)
         self.blacklist_song_entry.bind("<Return>", self.save_input)
-        self.blacklist_word_entry.bind("<Return>", self.save_input)
 
     def set_placeholder(self, entry, placeholder):
         entry.insert(0, placeholder)
         entry.config(fg='grey')
         entry.bind("<FocusIn>", lambda event: self.clear_placeholder(event, placeholder))
-        entry.bind("<FocusOut>", lambda event: self.add_placeholder(event.widget, placeholder))
+        entry.bind("<FocusOut>", lambda event: self.add_placeholder(event, placeholder))
 
     def clear_placeholder(self, event, placeholder):
         if event.widget.get() == placeholder:
             event.widget.delete(0, tk.END)
             event.widget.config(fg='black')
 
-    def add_placeholder(self, widget, placeholder):
-        if not widget.get():
-            widget.insert(0, placeholder)
-            widget.config(fg='grey')
+    def add_placeholder(self, event, placeholder):
+        if not event.widget.get():
+            event.widget.insert(0, placeholder)
+            event.widget.config(fg='grey')
 
     def reset_button_colors(self):
         self.high_school_button.configure(bg="SystemButtonFace")
@@ -126,27 +124,21 @@ class Settings:
         whitelist_song = self.whitelist_entry.get()
         blacklist_artist = self.blacklist_artist_entry.get()
         blacklist_song = self.blacklist_song_entry.get()
-        blacklist_word = self.blacklist_word_entry.get()
 
-        if whitelist_song and whitelist_song != "Whitelist Song":
+        if whitelist_song:
             if "whitelisted_songs" not in self.previous_settings:
                 self.previous_settings["whitelisted_songs"] = []
             self.previous_settings["whitelisted_songs"].append(whitelist_song)
         
-        if blacklist_artist and blacklist_artist != "Blacklist Artist":
+        if blacklist_artist:
             if "blacklisted_artists" not in self.previous_settings:
                 self.previous_settings["blacklisted_artists"] = []
             self.previous_settings["blacklisted_artists"].append(blacklist_artist)
         
-        if blacklist_song and blacklist_song != "Blacklist Song":
+        if blacklist_song:
             if "blacklisted_songs" not in self.previous_settings:
                 self.previous_settings["blacklisted_songs"] = []
             self.previous_settings["blacklisted_songs"].append(blacklist_song)
-        
-        if blacklist_word and blacklist_word != "Blacklist Word":
-            if "blacklisted_words" not in self.previous_settings:
-                self.previous_settings["blacklisted_words"] = []
-            self.previous_settings["blacklisted_words"].append(blacklist_word)
 
         with open(self.current_dir, "w") as f:
             json.dump(self.previous_settings, f, indent=4)
