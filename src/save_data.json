@@ -2,14 +2,11 @@
     "school_setting": "High School",
     "playlist_name": "My Playlist #2",
     "blacklisted_songs": [
-        "22",
-        "money trees",
-        "olivia rodrigo"
+        "money trees"
     ],
     "blacklisted_artists": [
         "taylor swift",
-        "kendrick lamar",
-        "good 4 you"
+        "kendrick lamar"
     ],
     "blacklisted_words": [
         "skibidi"
