@@ -1,20 +1,9 @@
 {
     "school_setting": "High School",
     "playlist_name": "My Playlist #2",
-    "blacklisted_songs": [
-        "money trees"
-    ],
-    "blacklisted_artists": [
-        "taylor swift",
-        "kendrick lamar"
-    ],
-    "blacklisted_words": [
-        "skibidi"
-    ],
-    "whitelisted_songs": [
-        "crazy story pt3",
-        "22",
-        "billie jean",
-        "that's what i like"
-    ]
+
+    "blacklisted_songs": [],
+    "blacklisted_artists": [],
+    "blacklisted_words": [],
+    "whitelisted_songs": []
 }
