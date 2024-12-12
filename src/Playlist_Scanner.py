@@ -54,6 +54,7 @@ class Playlist_Scanner:
         explicit_tracks = []
         for track in track_list:
             query = OpenAI_app(track, self.artists[track_list.index(track)])
+            
             if query.check_song_explicitness():
                 explicit = True
                 explicit_tracks.append(track)
@@ -73,7 +74,7 @@ class Playlist_Scanner:
     
 
 def main():
-    playlist_id = "https://open.spotify.com/playlist/5MWqGqrCuuXVEmnJJ5ITcV?si=3ccf798e82854283"
+    playlist_id = "https://open.spotify.com/playlist/5ABHKGoOzxkaa28ttQV9sE?si=44201836cbfa483c"
     scanner = Playlist_Scanner(playlist_id)
     print(scanner.playlist_explicitness())
     

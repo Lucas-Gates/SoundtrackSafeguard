@@ -4,6 +4,8 @@ import json
 import os
 import pickle
 import logging
+import time
+import random
 
 class OpenAI_app:
     def __init__(self, track="", artist="", setting=""):
@@ -57,6 +59,7 @@ class OpenAI_app:
     
     def save_cache(self):
         try:
+            time.sleep(random.random() * 2)
             with open(self.cache_dir, 'wb') as cache_file:
                 pickle.dump(self.cache, cache_file)
         except Exception as e:
@@ -64,6 +67,12 @@ class OpenAI_app:
 
             
     def check_song_explicitness(self) -> bool:
+        if f"{self.song.get_track()}_{self.song.get_artist()}".lower() in self.cache:
+            print("Penis")
+            if any(word in self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()][1] for word in self.blacklisted_words):
+                return True
+            return self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()][0]
+        
         self.lyrics = self.song.get_first_lyrics()
         if not self.content:
             return False
@@ -74,8 +83,7 @@ class OpenAI_app:
         if any(word in self.lyrics.lower() for word in self.blacklisted_words):
             return True
         
-        if f"{self.song.get_track()}_{self.song.get_artist()}".lower() in self.cache:
-            return self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()]
+        
         
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
@@ -95,7 +103,7 @@ class OpenAI_app:
             store=True,
         )
 
-        self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()] = response.choices[0].message.content.strip().lower() == "yes"
+        self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()] = [response.choices[0].message.content.strip().lower() == "yes", self.lyrics]
         
         self.save_cache()
         
