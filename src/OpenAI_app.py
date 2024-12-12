@@ -74,11 +74,8 @@ class OpenAI_app:
         if any(word in self.lyrics.lower() for word in self.blacklisted_words):
             return True
         
-        if self.cache.get(f"{self.song.get_track()}_{self.song.get_artist()}".lower()):
+        if f"{self.song.get_track()}_{self.song.get_artist()}".lower() in self.cache:
             return self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()]
-        
-        print("not found in cache")
-        
         
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",

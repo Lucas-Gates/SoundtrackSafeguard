@@ -15,7 +15,7 @@ class Playlist_Scanner:
         self.access_token = self.get_access_token()
         
         self.playlist_data = self.get_playlist(self.playlist_id)
-        self.tracks = self.track_list(self.playlist_data)
+        self.tracks, self.artists = self.track_list(self.playlist_data)
         
     def get_playlist_id(self, playlist_link):
         playlist_id = playlist_link.split('/')[-1] 
@@ -38,10 +38,12 @@ class Playlist_Scanner:
     
     def track_list(self, playlist_data):
         track_list = []
+        artist_list = []
         for item in playlist_data['tracks']['items']:
             track = item['track']
-            track_list.append(f"{track['name']} by {', '.join(artist['name'] for artist in track['artists'])}")
-        return track_list
+            track_list.append(track['name'])
+            artist_list.append(track['artists'][0]['name'])
+        return track_list, artist_list
     
     def get_track_list(self):
         return self.tracks
@@ -51,7 +53,7 @@ class Playlist_Scanner:
         explicit = False
         explicit_tracks = []
         for track in track_list:
-            query = OpenAI_app(track.lower())
+            query = OpenAI_app(track, self.artists[track_list.index(track)])
             if query.check_song_explicitness():
                 explicit = True
                 explicit_tracks.append(track)
