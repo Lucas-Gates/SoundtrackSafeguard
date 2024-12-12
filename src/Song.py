@@ -1,6 +1,7 @@
 import requests
 import bs4
-
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 class Song:
     def __init__(self, track, artist, playlist_name="Practice Playlist"):
@@ -24,7 +25,21 @@ class Song:
             + self.track.lower().replace(" ", "")
             + ".html"
         )
-        self.lyrics = requests.get(self.url)
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+        }
+        
+        session = requests.Session()
+        retry = Retry(connect=5, backoff_factor=0.5)
+        adapter = HTTPAdapter(max_retries=retry)
+        session.mount('https://', adapter)
+        
+        try:
+            self.lyrics = session.get(self.url, headers=headers)
+            self.lyrics.raise_for_status()
+        except requests.exceptions.RequestException as e:
+            return f"Error fetching lyrics: {e}"
+        
         soup = bs4.BeautifulSoup(self.lyrics.text, "html.parser")
         lyrics_div = soup.find("div", class_=None, id=None)
         if lyrics_div:

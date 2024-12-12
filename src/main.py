@@ -8,7 +8,9 @@ def main():
 
     root = tk.Tk()
     root.title("Soundtrack Safeguard")
-    app = TitleScreen(root)  
+
+    root.iconbitmap("src\\title1.ico")  # Use an ICO file for the icon
+    app = TitleScreen(root)  # noqa: F841
     root.mainloop()
 
 if __name__ == "__main__":

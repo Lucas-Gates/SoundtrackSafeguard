@@ -199,7 +199,7 @@ class Settings:
         from TitleScreen import TitleScreen
         root = tk.Tk()
         root.iconbitmap("src\\title1.ico")
-        app = TitleScreen(root)  
+        app = TitleScreen(root)  # noqa: F841
         root.mainloop()
 
     def view_settings(self):

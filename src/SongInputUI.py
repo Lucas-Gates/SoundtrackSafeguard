@@ -1,6 +1,6 @@
 import json
 from OpenAI_app import OpenAI_app
-from Spotify_App import SpotifyApp
+from Spotify_Song_Adder import SpotifyApp
 from Song import Song
 import tkinter as tk
 import threading
@@ -121,7 +121,7 @@ class SongInputUI:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
-        app = TitleScreen(root) 
+        app = TitleScreen(root)      # noqa: F841
         root.mainloop()
 
 if __name__ == "__main__":
