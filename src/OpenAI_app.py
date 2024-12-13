@@ -2,8 +2,7 @@ from openai import OpenAI
 from Song import Song
 import json
 import os
-import pickle
-import logging
+import sqlite3
 import time
 import random
 
@@ -50,31 +49,41 @@ class OpenAI_app:
         if self.song.get_track() in self.whitelisted_songs:
             self.content = None
         
-        self.cache_dir = f"{current_dir}\\assets\\data\\cache.p"
-        try:
-            self.cache = pickle.load(open(self.cache_dir, "rb"))
-        except Exception:
-            self.cache = {}
+        self.db_path = f"{current_dir}\\assets\\data\\cache.db"
         
-    
-    def save_cache(self):
-        try:
-            time.sleep(random.random() * 2)
-            with open(self.cache_dir, 'wb') as cache_file:
-                pickle.dump(self.cache, cache_file)
-        except Exception as e:
-            logging.error(f"Error saving cache: {e}")
+        self.connection = sqlite3.connect(self.db_path)
+        self.cursor = self.connection.cursor()
+        self.create_cache_table()
+        
 
+    def create_cache_table(self):
+        self.cursor.execute('''
+            CREATE TABLE IF NOT EXISTS song_cache (
+                track_artist TEXT PRIMARY KEY,
+                is_explicit BOOLEAN,
+                lyrics TEXT
+            )
+        ''')
+        self.connection.commit()
+        
+        
+            
             
     def check_song_explicitness(self) -> bool:
-        if f"{self.song.get_track()}_{self.song.get_artist()}".lower() in self.cache:
-            print("Penis")
-            if any(word in self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()][1] for word in self.blacklisted_words):
+        track_artist = f"{self.song.get_track()}_{self.song.get_artist()}".lower()
+        self.cursor.execute('SELECT is_explicit, lyrics FROM song_cache WHERE track_artist = ?', (track_artist,))
+        row = self.cursor.fetchone()
+
+        if row:
+            # print("Loaded.")
+            is_explicit, cached_lyrics = row
+            if any(word in cached_lyrics for word in self.blacklisted_words):
                 return True
-            return self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()][0]
-        
+            return is_explicit
+
+        # print("Not loaded.")
         self.lyrics = self.song.get_first_lyrics()
-        if not self.content:
+        if not self.lyrics:
             return False
         if self.song.get_artist().lower() in self.blacklisted_artists:
             return True
@@ -82,16 +91,14 @@ class OpenAI_app:
             return True
         if any(word in self.lyrics.lower() for word in self.blacklisted_words):
             return True
-        
-        
-        
+
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
                 {"role": "system", "content": self.content},
                 {
                     "role": "user",
-                    "content": f"{self.track} by {self.artist}. Lyrics: {self.lyrics}",
+                    "content": f"{self.song.get_track()} by {self.song.get_artist()}. Lyrics: {self.lyrics}",
                 },
             ],
             temperature=0,
@@ -103,15 +110,18 @@ class OpenAI_app:
             store=True,
         )
 
-        self.cache[f"{self.song.get_track()}_{self.song.get_artist()}".lower()] = [response.choices[0].message.content.strip().lower() == "yes", self.lyrics]
-        
-        self.save_cache()
-        
-        return response.choices[0].message.content.strip().lower() == "yes"
+        is_explicit = response.choices[0].message.content.strip().lower() == "yes"
+        # print(is_explicit)
+        self.cursor.execute('INSERT OR REPLACE INTO song_cache (track_artist, is_explicit, lyrics) VALUES (?, ?, ?)',
+                            (track_artist, is_explicit, self.lyrics))
+        self.connection.commit()
+        time.sleep(random.random() * 2)
+        self.connection.close()
+        return is_explicit
 
 
 def main():
-    openai_app = OpenAI_app("bed chem", "sabrina carpenter", "none")
+    openai_app = OpenAI_app("took her to the o", "king von", "none")
     print(openai_app.check_song_explicitness())
 
 
