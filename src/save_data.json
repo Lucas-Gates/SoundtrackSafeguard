@@ -1,9 +1,11 @@
 {
     "school_setting": "None",
     "playlist_name": "My Playlist #2",
-
     "blacklisted_songs": [],
-    "blacklisted_artists": [],
+    "blacklisted_artists": [
+        "bruno mars",
+        "lady gaga"
+    ],
     "blacklisted_words": [],
     "whitelisted_songs": []
 }
