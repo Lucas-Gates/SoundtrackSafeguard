@@ -7,6 +7,7 @@ import threading
 import webbrowser
 import os
 import time
+from Icon import Icon
 
 class SongInputUI:
     def __init__(self, root):
@@ -126,5 +127,7 @@ class SongInputUI:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    icon = Icon(root, "src\\title1.ico")
+    icon.apply_icon() 
     app = SongInputUI(root)
     root.mainloop()

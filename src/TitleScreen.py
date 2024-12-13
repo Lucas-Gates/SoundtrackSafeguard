@@ -55,5 +55,7 @@ class TitleScreen(Icon):
 
 if __name__ == "__main__":
     root = tk.Tk()
+    icon = Icon(root, "src\\title1.ico")
+    icon.apply_icon() 
     app = TitleScreen(root)
     root.mainloop()

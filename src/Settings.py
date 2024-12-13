@@ -1,6 +1,7 @@
 import tkinter as tk
 import json
 import os
+from Icon import Icon
 
 class Settings:
     def __init__(self, root):
@@ -222,5 +223,7 @@ class Settings:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    icon = Icon(root, "src\\title1.ico")
+    icon.apply_icon() 
     app = Settings(root)
     root.mainloop()

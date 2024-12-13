@@ -1,5 +1,6 @@
 import tkinter as tk
 import json
+from Icon import Icon
 
 class Credits:
     def __init__(self, root):
@@ -52,5 +53,7 @@ class Credits:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    icon = Icon(root, "src\\title1.ico")
+    icon.apply_icon() 
     app = Credits(root)
     root.mainloop()
