@@ -84,7 +84,7 @@ class SpotifyApp:
         self.sp.playlist_add_items(
             self.playlist_id, [f"spotify:track:{self.song.get_song_id(self.sp)}"]
         )
-        return "Song added to playlist"
+        return f"The song {self.song.track} by {self.song.artist} has been added to the playlist {self.song.playlist_name}.\nYou may now leave this page."
 
     def logout(self):
         session.clear()
