@@ -41,7 +41,7 @@ class TitleScreen(Icon):
         self.root.destroy()
         root = tk.Tk()
         root.iconbitmap(self.title1_path)
-        app = SongInputUI(root)
+        app = SongInputUI(root)  # noqa: F841
 
         root.mainloop()
 
@@ -49,14 +49,14 @@ class TitleScreen(Icon):
         self.root.destroy()
         root = tk.Tk()
         root.iconbitmap(self.title1_path)
-        app = Settings(root)
+        app = Settings(root)  # noqa: F841
         root.mainloop()
 
     def credits(self):
         self.root.destroy()
         root = tk.Tk()
         root.iconbitmap(self.title1_path)
-        app = Credits(root)
+        app = Credits(root)  # noqa: F841
         root.mainloop()
 
 if __name__ == "__main__":

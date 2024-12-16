@@ -1,9 +1,9 @@
 import requests
 import base64
 from OpenAI_app import OpenAI_app
-import cProfile
-import pstats
-import io
+# import cProfile
+# import pstats
+# import io
 
 class Playlist_Scanner:
     def __init__(self, playlist_link):
@@ -74,7 +74,7 @@ class Playlist_Scanner:
     
 
 def main():
-    playlist_id = "https://open.spotify.com/playlist/7APcM0pDgeFCZi1HlrsWCM?si=a128868899424720"
+    playlist_id = "https://open.spotify.com/playlist/7EnIitpBIDp8hbqoaOWfQO?si=85b0d98667764c24"
     scanner = Playlist_Scanner(playlist_id)
     print(scanner.playlist_explicitness())
     
