@@ -4,7 +4,6 @@ import os
 from TitleScreen import TitleScreen
 from Icon import Icon
 
-
 def main():
     app_id = 'com.yourcompany.soundtracksafeguard'
     if sys.platform == "win32":

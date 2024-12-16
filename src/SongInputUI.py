@@ -126,7 +126,9 @@ class SongInputUI:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
-        app = TitleScreen(root)      # noqa: F841
+        icon = Icon(root, os.path.join("src", "title1.ico"))
+        icon.apply_icon() 
+        app = TitleScreen(root)      
         root.mainloop()
 
 if __name__ == "__main__":
