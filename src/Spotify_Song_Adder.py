@@ -7,7 +7,7 @@ from Song import Song
 
 
 class SpotifyApp:
-    def __init__(self, song: Song):
+    def __init__(self, song=object, list_songs=[]):
         self.app = Flask(__name__)
         self.app.config["SECRET_KEY"] = os.urandom(64)
 
@@ -27,18 +27,29 @@ class SpotifyApp:
         self.sp = None
 
         self.song = song
+        self.list_songs = list_songs
 
         self.playlists = []
         self.playlist_ids = []
         self.playlist_id = None
         self.authenticated = False
-
-        self.app.add_url_rule("/", "home", self.home)
-        self.app.add_url_rule("/authenticate", "authenticate", self.authenticate)
-        self.app.add_url_rule("/callback", "callback", self.callback)
-        self.app.add_url_rule("/get_playlist", "get_playlist", self.get_playlist)
-        self.app.add_url_rule("/add_song", "add_song", self.add_song)
-        self.app.add_url_rule("/logout", "logout", self.logout)
+        
+        if list_songs:
+            self.bool_list = True
+            self.app.add_url_rule("/", "home", self.home)
+            self.app.add_url_rule("/authenticate", "authenticate", self.authenticate)
+            self.app.add_url_rule("/callback", "callback", self.callback)
+            self.app.add_url_rule("/get_playlist", "get_playlist", self.get_playlist)
+            self.app.add_url_rule("/add_songs", "add_songs", self.add_song)
+            self.app.add_url_rule("/logout", "logout", self.logout)
+        else:
+            self.bool_list = False
+            self.app.add_url_rule("/", "home", self.home)
+            self.app.add_url_rule("/authenticate", "authenticate", self.authenticate)
+            self.app.add_url_rule("/callback", "callback", self.callback)
+            self.app.add_url_rule("/get_playlist", "get_playlist", self.get_playlist)
+            self.app.add_url_rule("/add_song", "add_song", self.add_song)
+            self.app.add_url_rule("/logout", "logout", self.logout)
 
     def authenticate(self):
         token_info = self.cache_handler.get_cached_token()
@@ -73,9 +84,34 @@ class SpotifyApp:
         self.playlists = self.sp.current_user_playlists()
         playlist_names = [playlist["name"] for playlist in self.playlists["items"]]
         playlist_ids = [playlist["id"] for playlist in self.playlists["items"]]
-        self.playlist_id = playlist_ids[playlist_names.index(self.song.playlist_name)]
+        
+        if self.bool_list:
+            playlist_name = self.list_songs[0].playlist_name
+        else:
+            playlist_name = self.song.playlist_name
 
-        return redirect(url_for("add_song"))
+        if playlist_name in playlist_names:
+            self.playlist_id = playlist_ids[playlist_names.index(playlist_name)]
+            return redirect(url_for("add_song"))
+        else:
+            return f"Playlist '{playlist_name}' not found."
+
+    
+    def add_songs(self):
+        if not self.authenticated:
+            return redirect(url_for("authenticate"))
+
+        track_uris = []
+        for song in self.list_songs:
+            track_id = song.get_song_id(self.sp)
+            if track_id:
+                track_uris.append(f"spotify:track:{track_id}")
+
+        if track_uris:
+            self.sp.playlist_add_items(self.playlist_id, track_uris)
+            return f"The songs have been added to the playlist {self.song.playlist_name}.\nYou may now leave this page."
+        else:
+            return "No valid songs were found to add to the playlist."
 
     def add_song(self):
         if not self.authenticated:
@@ -102,7 +138,12 @@ if __name__ == "__main__":
     track = "Took her to te O"
     playlist_name = "Practice Playlist"
 
-    user_song = Song(track, artist, playlist_name)
+    song1 = Song(track, artist, playlist_name)
+    
+    song2 = Song("The Box", "Roddy Ricch", playlist_name)
+    
+    
 
-    app = SpotifyApp(user_song)
+    app = SpotifyApp(list_songs=[song1, song2])
+    # app = SpotifyApp(song=song1)
     app.run()
