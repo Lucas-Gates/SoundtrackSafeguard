@@ -1,5 +1,4 @@
 import tkinter as tk
-import json
 from Icon import Icon
 
 class Credits:
@@ -21,7 +20,7 @@ class Credits:
             "Lucas Gates: Tkinter Tinkerer",
             "Coleson Mott: Flask Architect",
             "Deacon Campbell & His Wrangled AI: Name Comer-Upper",
-            "Coleson Mott & Deacon's AI: Logo Connoisseurs",
+            "Coleson Mott: SQL Sorcerer",
             "Lucas Gates: JSON Juggler",
             "Carson Calvert: Just a chill guy"
         ]
@@ -48,7 +47,7 @@ class Credits:
         from TitleScreen import TitleScreen
         root = tk.Tk()
         root.iconbitmap("src\\title1.ico")
-        app = TitleScreen(root)
+        app = TitleScreen(root)  # noqa: F841
         root.mainloop()
 
 if __name__ == "__main__":
