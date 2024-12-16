@@ -1,14 +1,19 @@
 import tkinter as tk
+import sys
+import os
 from TitleScreen import TitleScreen
-import ctypes
 from Icon import Icon
+
 
 def main():
     app_id = 'com.yourcompany.soundtracksafeguard'
-    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(app_id)
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(app_id)
     root = tk.Tk()
     root.title("Soundtrack Safeguard")
-    icon = Icon(root, "src\\title1.ico")
+    icon_path = os.path.join("src", "title1.ico")
+    icon = Icon(root, icon_path)
     icon.apply_icon() 
     app = TitleScreen(root)  
     root.mainloop()

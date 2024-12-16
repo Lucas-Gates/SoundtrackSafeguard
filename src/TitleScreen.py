@@ -4,16 +4,22 @@ from SongInputUI import SongInputUI
 from Settings import Settings
 from Credits import Credits
 import os
+import sys
 from Icon import Icon
 
 class TitleScreen(Icon):
     def __init__(self, root):
-        super().__init__(root, "src\\title1.ico")
+        self.title1_path = os.path.join("src", "title1.ico")
+        self.title4_path = os.path.join("src", "Title4.png")
+        super().__init__(root, self.title1_path)
         self.current_dir = os.path.join(os.getcwd())
         self.root = root
         self.root.title("Soundtrack Safeguard") 
         self.root.geometry("600x400")
-        self.bg_image = PhotoImage(file=os.getcwd() + "\\src\\Title4.png")
+        if sys.platform == "win32":
+            self.bg_image = PhotoImage(file=os.getcwd() + "\\" + self.title4_path)
+        else:
+            self.bg_image = PhotoImage(file=os.getcwd() + "/" + self.title4_path)
         self.canvas = tk.Canvas(root, width=600, height=400)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.create_image(0, 0, image=self.bg_image, anchor="nw")
@@ -34,7 +40,7 @@ class TitleScreen(Icon):
     def start(self):
         self.root.destroy()
         root = tk.Tk()
-        root.iconbitmap("src\\title1.ico")
+        root.iconbitmap(self.title1_path)
         app = SongInputUI(root)
 
         root.mainloop()
@@ -42,20 +48,20 @@ class TitleScreen(Icon):
     def settings(self):
         self.root.destroy()
         root = tk.Tk()
-        root.iconbitmap("src\\title1.ico")
+        root.iconbitmap(self.title1_path)
         app = Settings(root)
         root.mainloop()
 
     def credits(self):
         self.root.destroy()
         root = tk.Tk()
-        root.iconbitmap("src\\title1.ico")
+        root.iconbitmap(self.title1_path)
         app = Credits(root)
         root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()
-    icon = Icon(root, "src\\title1.ico")
+    icon = Icon(root, os.path.join("src", "title1.ico"))
     icon.apply_icon() 
     app = TitleScreen(root)
     root.mainloop()

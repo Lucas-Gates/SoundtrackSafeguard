@@ -74,21 +74,21 @@ class Playlist_Scanner:
     
 
 def main():
-    playlist_id = "https://open.spotify.com/playlist/5ABHKGoOzxkaa28ttQV9sE?si=44201836cbfa483c"
+    playlist_id = "https://open.spotify.com/playlist/7APcM0pDgeFCZi1HlrsWCM?si=a128868899424720"
     scanner = Playlist_Scanner(playlist_id)
     print(scanner.playlist_explicitness())
     
     
 if __name__ == "__main__":
-    pr = cProfile.Profile()
-    pr.enable()
+    # pr = cProfile.Profile()
+    # pr.enable()
     
     main()
     
-    pr.disable()
-    s = io.StringIO()
-    ps = pstats.Stats(pr, stream=s).sort_stats(pstats.SortKey.CUMULATIVE)
-    ps.print_stats()
-    print(s.getvalue())
+    # pr.disable()
+    # s = io.StringIO()
+    # ps = pstats.Stats(pr, stream=s).sort_stats(pstats.SortKey.CUMULATIVE)
+    # ps.print_stats()
+    # print(s.getvalue())
     
 #https://open.spotify.com/playlist/7l4sdtYsHVypensTVz8rb3?si=a66c307bd2664086

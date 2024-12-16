@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import time
+import sys
 import random
 
 class OpenAI_app:
@@ -17,19 +18,32 @@ class OpenAI_app:
         
         
         
-        
-        try:
-            with open(f"{current_dir}\\src\\save_data.json", "r") as file:
-                data = json.load(file)
-                self.setting = data["school_setting"]
-                self.whitelisted_songs = data["whitelisted_songs"]
-                self.blacklisted_songs = data["blacklisted_songs"]
-                self.blacklisted_artists = data["blacklisted_artists"]
-                self.blacklisted_words = data["blacklisted_words"]
-        except FileNotFoundError:
-            self.setting = setting
-        except json.JSONDecodeError:
-            self.setting = setting
+        if sys.platform == "win32":
+            try:
+                with open(f"{current_dir}\\src\\save_data.json", "r") as file:
+                    data = json.load(file)
+                    self.setting = data["school_setting"]
+                    self.whitelisted_songs = data["whitelisted_songs"]
+                    self.blacklisted_songs = data["blacklisted_songs"]
+                    self.blacklisted_artists = data["blacklisted_artists"]
+                    self.blacklisted_words = data["blacklisted_words"]
+            except FileNotFoundError:
+                self.setting = setting
+            except json.JSONDecodeError:
+                self.setting = setting
+        else:
+            try:
+                with open(f"{current_dir}/src/save_data.json", "r") as file:
+                    data = json.load(file)
+                    self.setting = data["school_setting"]
+                    self.whitelisted_songs = data["whitelisted_songs"]
+                    self.blacklisted_songs = data["blacklisted_songs"]
+                    self.blacklisted_artists = data["blacklisted_artists"]
+                    self.blacklisted_words = data["blacklisted_words"]
+            except FileNotFoundError:
+                self.setting = setting
+            except json.JSONDecodeError:
+                self.setting = setting
 
             
         self.content = None
@@ -48,8 +62,10 @@ class OpenAI_app:
 
         if self.song.get_track() in self.whitelisted_songs:
             self.content = None
-        
-        self.db_path = f"{current_dir}\\assets\\data\\cache.db"
+        if sys.platform == "win32":
+            self.db_path = f"{current_dir}\\assets\\data\\cache.db"
+        else:
+            self.db_path = f"{current_dir}/assets/data/cache.db"
         
         self.connection = sqlite3.connect(self.db_path)
         self.cursor = self.connection.cursor()
@@ -70,18 +86,21 @@ class OpenAI_app:
             
             
     def check_song_explicitness(self) -> bool:
+        if self.content is None:
+            return False
+            
         track_artist = f"{self.song.get_track()}_{self.song.get_artist()}".lower()
         self.cursor.execute('SELECT is_explicit, lyrics FROM song_cache WHERE track_artist = ?', (track_artist,))
         row = self.cursor.fetchone()
 
         if row:
-            # print("Loaded.")
+            print("Loaded.")
             is_explicit, cached_lyrics = row
             if any(word in cached_lyrics for word in self.blacklisted_words):
                 return True
             return is_explicit
 
-        # print("Not loaded.")
+        print("Not loaded.")
         self.lyrics = self.song.get_first_lyrics()
         if not self.lyrics:
             return False
@@ -121,7 +140,7 @@ class OpenAI_app:
 
 
 def main():
-    openai_app = OpenAI_app("took her to the o", "king von", "none")
+    openai_app = OpenAI_app("juno", "sabrina carpenter", "High School")
     print(openai_app.check_song_explicitness())
 
 

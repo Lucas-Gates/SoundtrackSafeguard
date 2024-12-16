@@ -7,11 +7,15 @@ import threading
 import webbrowser
 import os
 import time
+import sys
 from Icon import Icon
 
 class SongInputUI:
     def __init__(self, root):
-        self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
+        if sys.platform == "win32":
+            self.current_dir = os.path.join(os.getcwd(), "src\\save_data.json")
+        else:
+            self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
         self.root = root
         self.root.title("Add Song to Playlist")
         self.root.geometry("600x400")
@@ -82,7 +86,7 @@ class SongInputUI:
         for i in range(2):
             for j in range(3):
                 time.sleep(0.5)
-                self.result_label.config(text=f"Loading{"." * (j+1)}", fg="#eed202")
+                self.result_label.config(text=f"Loading{'.' * (j+1)}", fg="#eed202")
                 self.root.update()
         artist = self.entry_artist.get()
         song = self.entry_song.get()
@@ -127,7 +131,10 @@ class SongInputUI:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    icon = Icon(root, "src\\title1.ico")
+    if sys.platform == "win32":
+        icon = Icon(root, "src\\title1.ico")
+    else:
+        icon = Icon(root, "src/title1.ico")
     icon.apply_icon() 
     app = SongInputUI(root)
     root.mainloop()
