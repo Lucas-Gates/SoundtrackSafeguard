@@ -10,8 +10,8 @@ class Credits:
 
         self.credits = [
             "Soundtrack Safeguard Team: The Dream Team",
-            "Lucas Gates: Project Manager",
-            "Deacon Campbell: Project Owner / IGL",
+            "Lucas Gates: Co-Project Manager & CEO",
+            "Deacon Campbell: Co-Project Manager & IGL",
             "Coleson Mott: Lead Programmer",
             "Justice Lugo: Beautiful Soup Expert",
             "Coleson Mott & Deacon Campbell: Idea Engineers",
