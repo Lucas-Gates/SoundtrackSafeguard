@@ -70,6 +70,18 @@ class OpenAI_app:
         self.connection = sqlite3.connect(self.db_path)
         self.cursor = self.connection.cursor()
         self.create_cache_table()
+
+        # Add the new column if it doesn't exist
+        try:
+            self.cursor.execute('ALTER TABLE song_cache ADD COLUMN restriction_level TEXT')
+            self.connection.commit()
+        except sqlite3.OperationalError:
+            # Column already exists
+            pass
+
+        # Update existing rows to set restriction_level to "High School"
+        # self.cursor.execute('UPDATE song_cache SET restriction_level = "High School" WHERE restriction_level IS NULL')
+        self.connection.commit()
         
 
     def create_cache_table(self):
@@ -77,38 +89,53 @@ class OpenAI_app:
             CREATE TABLE IF NOT EXISTS song_cache (
                 track_artist TEXT PRIMARY KEY,
                 is_explicit BOOLEAN,
-                lyrics TEXT
+                lyrics TEXT,
+                restriction_level TEXT
             )
         ''')
         self.connection.commit()
         
-        
+    def is_allowed(self, restriction_level):
+        levels = ["Elementary School", "Middle School", "High School"]
+        current_level_index = levels.index(self.setting)
+        song_level_index = levels.index(restriction_level)
+        return song_level_index >= current_level_index
             
             
     def check_song_explicitness(self) -> bool:
         if self.content is None:
             return False
-            
-        track_artist = f"{self.song.get_track()}_{self.song.get_artist()}".lower()
-        self.cursor.execute('SELECT is_explicit, lyrics FROM song_cache WHERE track_artist = ?', (track_artist,))
-        row = self.cursor.fetchone()
 
-        if row:
-            print("Loaded.")
-            is_explicit, cached_lyrics = row
-            if any(word in cached_lyrics for word in self.blacklisted_words):
-                return True
-            return is_explicit
 
-        print("Not loaded.")
-        self.lyrics = self.song.get_first_lyrics()
-        if not self.lyrics:
+        if self.song.get_track() in self.whitelisted_songs:
             return False
+        
         if self.song.get_artist().lower() in self.blacklisted_artists:
             return True
         if self.song.get_track().lower() in self.blacklisted_songs:
             return True
-        if any(word in self.lyrics.lower() for word in self.blacklisted_words):
+        
+            
+        track_artist = f"{self.song.get_track()}_{self.song.get_artist()}".lower()
+        self.cursor.execute('SELECT is_explicit, lyrics, restriction_level FROM song_cache WHERE track_artist = ?', (track_artist,))
+        row = self.cursor.fetchone()
+
+        if row:
+            is_explicit, cached_lyrics, restriction_level = row
+            if any(word in cached_lyrics for word in self.blacklisted_words):
+                return True
+            if restriction_level == "Middle School" and self.setting == "High School":
+                pass
+            elif restriction_level == "Elementary School" and (self.setting == "Middle School" or self.setting == "High School"):
+                pass
+            else:
+                print("Loaded.")
+                return is_explicit
+
+        print("Not loaded.")
+        self.lyrics = self.song.get_first_lyrics()
+        
+        if any(word in self.lyrics for word in self.blacklisted_words):
             return True
 
         response = self.client.chat.completions.create(
@@ -131,8 +158,8 @@ class OpenAI_app:
 
         is_explicit = response.choices[0].message.content.strip().lower() == "yes"
         # print(is_explicit)
-        self.cursor.execute('INSERT OR REPLACE INTO song_cache (track_artist, is_explicit, lyrics) VALUES (?, ?, ?)',
-                            (track_artist, is_explicit, self.lyrics))
+        self.cursor.execute('INSERT OR REPLACE INTO song_cache (track_artist, is_explicit, lyrics, restriction_level) VALUES (?, ?, ?, ?)',
+                            (track_artist, is_explicit, self.lyrics, self.setting))
         self.connection.commit()
         time.sleep(random.random() * 2)
         self.connection.close()
@@ -140,7 +167,7 @@ class OpenAI_app:
 
 
 def main():
-    openai_app = OpenAI_app("juno", "sabrina carpenter", "High School")
+    openai_app = OpenAI_app("because i liked a boy", "sabrina carpenter", "High School")
     print(openai_app.check_song_explicitness())
 
 
