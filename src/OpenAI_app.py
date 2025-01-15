@@ -20,7 +20,7 @@ class OpenAI_app:
         
         if sys.platform == "win32":
             try:
-                with open(f"{current_dir}\\src\\save_data.json", "r") as file:
+                with open(f"{current_dir}\\assets\\data\\save_data.json", "r") as file:
                     data = json.load(file)
                     self.setting = data["school_setting"]
                     self.whitelisted_songs = data["whitelisted_songs"]

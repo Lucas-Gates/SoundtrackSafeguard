@@ -9,8 +9,8 @@ from Icon import Icon
 
 class TitleScreen(Icon):
     def __init__(self, root):
-        self.title1_path = os.path.join("src", "title1.ico")
-        self.title4_path = os.path.join("src", "Title4.png")
+        self.title1_path = os.path.join("assets", "title1.ico")
+        self.title4_path = os.path.join("assets", "Title4.png")
         super().__init__(root, self.title1_path)
         self.current_dir = os.path.join(os.getcwd())
         self.root = root
@@ -61,7 +61,7 @@ class TitleScreen(Icon):
 
 if __name__ == "__main__":
     root = tk.Tk()
-    icon = Icon(root, os.path.join("src", "title1.ico"))
+    icon = Icon(root, os.path.join("assets", "title1.ico"))
     icon.apply_icon() 
     app = TitleScreen(root)
     root.mainloop()

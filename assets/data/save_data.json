@@ -1,11 +1,8 @@
 {
     "school_setting": "High School",
-    "playlist_name": "Practice Playlist",
+    "playlist_name": "Data and AI Spring 2025",
     "blacklisted_songs": [],
-    "blacklisted_artists": [
-        "bruno mars",
-        "lady gaga"
-    ],
+    "blacklisted_artists": [],
     "blacklisted_words": [],
     "whitelisted_songs": []
 }

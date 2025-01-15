@@ -11,7 +11,7 @@ def main():
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(app_id)
     root = tk.Tk()
     root.title("Soundtrack Safeguard")
-    icon_path = os.path.join("src", "title1.ico")
+    icon_path = os.path.join("assets", "title1.ico")
     icon = Icon(root, icon_path)
     icon.apply_icon() 
     app = TitleScreen(root)  

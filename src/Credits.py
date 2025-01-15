@@ -46,13 +46,13 @@ class Credits:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
-        root.iconbitmap("src\\title1.ico")
+        root.iconbitmap("assets\\title1.ico")
         app = TitleScreen(root)  # noqa: F841
         root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()
-    icon = Icon(root, "src\\title1.ico")
+    icon = Icon(root, "assets\\title1.ico")
     icon.apply_icon() 
     app = Credits(root)
     root.mainloop()

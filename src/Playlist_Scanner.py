@@ -73,6 +73,14 @@ class Playlist_Scanner:
             print(f"{track['name']} by {', '.join(artist['name'] for artist in track['artists'])}")
     
 
+
+
+
+
+
+
+
+
 def main():
     playlist_id = "https://open.spotify.com/playlist/7EnIitpBIDp8hbqoaOWfQO?si=85b0d98667764c24"
     scanner = Playlist_Scanner(playlist_id)

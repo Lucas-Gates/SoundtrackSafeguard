@@ -13,7 +13,7 @@ from Icon import Icon
 class SongInputUI:
     def __init__(self, root):
         if sys.platform == "win32":
-            self.current_dir = os.path.join(os.getcwd(), "src\\save_data.json")
+            self.current_dir = os.path.join(os.getcwd(), "assets\\data\\save_data.json")
         else:
             self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
         self.root = root
@@ -126,7 +126,7 @@ class SongInputUI:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
-        icon = Icon(root, os.path.join("src", "title1.ico"))
+        icon = Icon(root, os.path.join("assets", "title1.ico"))
         icon.apply_icon() 
         app = TitleScreen(root)      
         root.mainloop()
@@ -134,7 +134,7 @@ class SongInputUI:
 if __name__ == "__main__":
     root = tk.Tk()
     if sys.platform == "win32":
-        icon = Icon(root, "src\\title1.ico")
+        icon = Icon(root, "assets\\title1.ico")
     else:
         icon = Icon(root, "src/title1.ico")
     icon.apply_icon() 

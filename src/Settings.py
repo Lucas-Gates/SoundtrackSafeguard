@@ -5,7 +5,7 @@ from Icon import Icon
 
 class Settings:
     def __init__(self, root):
-        self.current_dir = os.path.join(os.getcwd(), "src/save_data.json")
+        self.current_dir = os.path.join(os.getcwd(), "assets\\data\\save_data.json")
         self.root = root
         self.root.title("Settings")
         self.root.geometry("600x400")
@@ -199,7 +199,7 @@ class Settings:
         self.root.destroy()
         from TitleScreen import TitleScreen
         root = tk.Tk()
-        root.iconbitmap("src\\title1.ico")
+        root.iconbitmap("assets\\title1.ico")
         app = TitleScreen(root)  # noqa: F841
         root.mainloop()
 
@@ -223,7 +223,7 @@ class Settings:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    icon = Icon(root, "src\\title1.ico")
+    icon = Icon(root, "assets\\title1.ico")
     icon.apply_icon() 
     app = Settings(root)
     root.mainloop()
