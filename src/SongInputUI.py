@@ -83,8 +83,8 @@ class SongInputUI:
     def submit(self):
         self.result_label.config(text="Loading", fg="#eed202")
         self.root.update()
-        for i in range(2):
-            for j in range(3):
+        for i in range(1):
+            for j in range(1):
                 time.sleep(0.5)
                 self.result_label.config(text=f"Loading{'.' * (j+1)}", fg="#eed202")
                 self.root.update()
