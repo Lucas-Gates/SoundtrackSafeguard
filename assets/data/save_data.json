@@ -4,5 +4,10 @@
     "blacklisted_songs": [],
     "blacklisted_artists": [],
     "blacklisted_words": [],
-    "whitelisted_songs": []
+    "whitelisted_songs": [
+        "xtal",
+        "this night has opened my eyes",
+        "This night has opened my eyes",
+        "Overdose Delusion"
+    ]
 }
