@@ -1,5 +1,5 @@
-beautifulsoup4==4.12.2
-Flask==3.1.0
-openai==1.54.4
-requests==2.32.3
-spotipy==2.24.0
+beautifulsoup4==4.12.2 //Reading the HTML and XML files
+Flask==3.1.0   //Web framework
+openai==1.54.4    //OpenAI API
+requests==2.32.3   //Retrieving data from the web
+spotipy==2.24.0    //Spotify API
